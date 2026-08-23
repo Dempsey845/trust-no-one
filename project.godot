@@ -19,6 +19,11 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+robot_companions=""
+hostile_robots=""
+
 [input]
 
 move_forward={

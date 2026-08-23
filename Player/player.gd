@@ -21,7 +21,7 @@ extends CharacterBody3D
 @export var maximum_pitch: float = 85.0
 
 @export_category("Shooting")
-@export var shot_damage: float = 1.0
+@export var shot_damage: float = 10.0
 @export var shots_per_second: float = 4.0
 
 @export_category("Arm Sway")

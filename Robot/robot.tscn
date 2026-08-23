@@ -2,14 +2,38 @@
 
 [ext_resource type="Script" uid="uid://k40627w1f5v8" path="res://Robot/robot.gd" id="1_nkalu"]
 [ext_resource type="PackedScene" uid="uid://b88ior3g6o2w2" path="res://Robot/robot_visual.tscn" id="2_7isc1"]
+[ext_resource type="PackedScene" path="res://Robot/robot_projectile.tscn" id="2_rex5l"]
+[ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="4_a7iy4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
-[node name="Robot" type="CharacterBody3D" unique_id=439297142]
+[node name="Robot" type="CharacterBody3D" unique_id=439297142 node_paths=PackedStringArray("navigation_agent", "muzzle", "muzzle_left", "muzzle_right", "muzzle_flash", "visual") groups=["hostile_robots", "robot_companions"]]
 script = ExtResource("1_nkalu")
+navigation_agent = NodePath("NavigationAgent3D")
+muzzle = NodePath("RobotVisual/Muzzle")
+muzzle_left = NodePath("RobotVisual/MuzzleLeft")
+muzzle_right = NodePath("RobotVisual/MuzzleRight")
+muzzle_flash = NodePath("RobotVisual/Muzzle/MuzzleFlash")
+visual = NodePath("RobotVisual")
+projectile_scene = ExtResource("2_rex5l")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1702662431]
+avoidance_enabled = true
+debug_enabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=560716467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_xrivr")
 
 [node name="RobotVisual" parent="." unique_id=1083468960 instance=ExtResource("2_7isc1")]
+
+[node name="Muzzle" type="Marker3D" parent="RobotVisual" unique_id=1103637160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.5)
+
+[node name="MuzzleFlash" parent="RobotVisual/Muzzle" unique_id=110077241 instance=ExtResource("4_a7iy4")]
+
+[node name="MuzzleLeft" type="Marker3D" parent="RobotVisual" unique_id=2071060336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3462669, 0.99641764, -0.79099643)
+
+[node name="MuzzleRight" type="Marker3D" parent="RobotVisual" unique_id=388663120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37254936, 1, -0.79099643)

@@ -2,9 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://s1hm1ek2nvr5" path="res://Robot/Robot.glb" id="1_qdye0"]
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qdye0"]
-animation = &"ShootIdle"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mc4kw"]
 animation = &"Idle"
 
@@ -14,11 +11,14 @@ animation = &"Idle"
 filter_enabled = true
 filters = ["Armature/Skeleton3D:shoulder.l", "Armature/Skeleton3D:shoulder.r"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qdye0"]
+animation = &"ShootIdle"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s1lqi"]
 animation = &"Walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fatjx"]
-graph_offset = Vector2(-254.74805, -59.50345)
+graph_offset = Vector2(-266.74805, -31.503448)
 nodes/output/position = Vector2(680, 80)
 nodes/Idle/node = SubResource("AnimationNodeAnimation_mc4kw")
 nodes/Idle/position = Vector2(-280, 0)
@@ -28,18 +28,21 @@ nodes/MovementBlend/node = SubResource("AnimationNodeBlend2_qdye0")
 nodes/MovementBlend/position = Vector2(5.4712033, 116.442444)
 nodes/ShootBlend/node = SubResource("AnimationNodeBlend2_mc4kw")
 nodes/ShootBlend/position = Vector2(420, 60)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_qdye0")
-nodes/Animation/position = Vector2(180, 200)
-node_connections = [&"output", 0, &"ShootBlend", &"MovementBlend", 0, &"Idle", &"MovementBlend", 1, &"Walk", &"ShootBlend", 0, &"MovementBlend", &"ShootBlend", 1, &"Animation"]
+nodes/ShootIdle/node = SubResource("AnimationNodeAnimation_qdye0")
+nodes/ShootIdle/position = Vector2(180, 200)
+node_connections = [&"output", 0, &"ShootBlend", &"MovementBlend", 0, &"Idle", &"MovementBlend", 1, &"Walk", &"ShootBlend", 0, &"MovementBlend", &"ShootBlend", 1, &"ShootIdle"]
 
 [node name="RobotVisual" unique_id=1083468960 instance=ExtResource("1_qdye0")]
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1416782222) index="0" unique_id=557481351]
-bones/0/position = Vector3(0, 0.6485336, 0)
-bones/3/position = Vector3(0.3517962, 0.36445314, -2.1007512e-08)
-bones/3/rotation = Quaternion(-9.249812e-08, 4.9072355e-08, -0.9864758, 0.16390719)
-bones/4/position = Vector3(-0.3722712, 0.36445314, -2.1007512e-08)
-bones/4/rotation = Quaternion(-9.407653e-08, -5.1252165e-08, 0.9894283, 0.1450235)
+[node name="Armature" parent="." index="0" unique_id=1416782222]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=557481351]
+bones/0/position = Vector3(0, 0.6485973, 0)
+bones/3/position = Vector3(0.3517962, 0.3776002, -2.2000085e-08)
+bones/3/rotation = Quaternion(0.50000006, -0.5000002, -0.5, 0.49999994)
+bones/4/position = Vector3(-0.3722712, 0.3776002, -2.2000085e-08)
+bones/4/rotation = Quaternion(0.50000006, 0.5000002, 0.5, 0.49999994)
 bones/5/rotation = Quaternion(5.5233505e-07, -2.1386035e-07, 1, -1.1167012e-13)
 bones/7/rotation = Quaternion(3.4665475e-20, 3.1664503e-28, -1.3552527e-20, 1)
 bones/8/rotation = Quaternion(-5.5233505e-07, -2.1386035e-07, 1, 1.1167012e-13)
@@ -49,4 +52,4 @@ bones/10/rotation = Quaternion(3.4665475e-20, -3.1664503e-28, 1.3552527e-20, 1)
 tree_root = SubResource("AnimationNodeBlendTree_fatjx")
 anim_player = NodePath("../AnimationPlayer")
 parameters/MovementBlend/blend_amount = 0.0
-parameters/ShootBlend/blend_amount = 0.0
+parameters/ShootBlend/blend_amount = 1.0

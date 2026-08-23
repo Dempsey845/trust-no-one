@@ -106,3 +106,19 @@ libraries/ = SubResource("AnimationLibrary_gwnis")
 
 [node name="MuzzleFlash" parent="Head/Camera3D/Arms/ArmRig" unique_id=110077241 instance=ExtResource("3_btcbx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.940697e-08, 0.08296573, 0.6249552)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=249735979]
+
+[node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=213973488]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.44291076, 0.44291076, 0.44291073, 0.15686275)
