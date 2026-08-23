@@ -13,6 +13,8 @@ var source_robot: Robot
 var hostile_projectile: bool = true
 var has_hit: bool = false
 
+var projectile_hit_scene: PackedScene = preload("uid://ba86idjmg3t1x")
+
 
 func _ready() -> void:
 	speed = default_speed
@@ -51,6 +53,19 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
+func _create_hit_effect() -> void:
+	if not is_instance_valid(projectile_hit_scene):
+		return
+
+	var hit_effect := projectile_hit_scene.instantiate()
+
+	if hit_effect is not Node3D:
+		hit_effect.queue_free()
+		return
+
+	get_tree().current_scene.add_child(hit_effect)
+	hit_effect.global_position = global_position
+
 func _on_body_entered(body: Node3D) -> void:
 	if has_hit:
 		return
@@ -65,6 +80,7 @@ func _on_body_entered(body: Node3D) -> void:
 		if body.has_method("take_damage"):
 			has_hit = true
 			body.take_damage(damage)
+			_create_hit_effect()
 			queue_free()
 	else:
 		if not body.is_in_group("hostile_robots"):
@@ -73,6 +89,7 @@ func _on_body_entered(body: Node3D) -> void:
 		if body.has_method("take_hit"):
 			has_hit = true
 			body.take_hit(damage)
+			_create_hit_effect()
 			queue_free()
 
 

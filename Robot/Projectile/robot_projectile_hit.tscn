@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ba86idjmg3t1x"]
+
+[ext_resource type="Script" uid="uid://pyepbqwdymo1" path="res://Robot/Projectile/robot_projectile_hit.gd" id="1_hit"]
+
+[sub_resource type="StandardMaterial3D" id="Material_core"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.7, 1, 1, 0.9)
+
+[sub_resource type="SphereMesh" id="SphereMesh_core"]
+material = SubResource("Material_core")
+radius = 0.4
+height = 0.8
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Gradient" id="Gradient_burst"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(0.85, 1, 1, 1, 0.1, 0.85, 1, 1, 0, 0.35, 1, 0.7, 0, 0.1, 0.8, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_burst"]
+gradient = SubResource("Gradient_burst")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcess_burst"]
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+gravity = Vector3(0, -1.5, 0)
+scale_min = 0.5
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture_burst")
+
+[sub_resource type="StandardMaterial3D" id="Material_burst"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.15, 0.85, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_burst"]
+material = SubResource("Material_burst")
+radius = 0.035
+height = 0.22
+radial_segments = 6
+rings = 3
+
+[node name="RobotProjectileHit" type="Node3D" unique_id=255617380]
+script = ExtResource("1_hit")
+
+[node name="FlashCore" type="MeshInstance3D" parent="." unique_id=1170027444]
+mesh = SubResource("SphereMesh_core")
+
+[node name="BurstParticles" type="GPUParticles3D" parent="." unique_id=886466111]
+emitting = false
+amount = 24
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+randomness = 0.45
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+process_material = SubResource("ParticleProcess_burst")
+draw_pass_1 = SubResource("SphereMesh_burst")
+
+[node name="GlowLight" type="OmniLight3D" parent="." unique_id=2019760365]
+light_color = Color(0.05, 0.7, 1, 1)
+light_energy = 4.0
+omni_range = 4.5

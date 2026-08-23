@@ -305,7 +305,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 10)
 player = NodePath("../../Player")
 
 [node name="Robot2" parent="NavigationRegion3D" unique_id=7832157 node_paths=PackedStringArray("player") instance=ExtResource("2_mnyru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, -23)
 starting_allegiance = 0
 player = NodePath("../../Player")
 
