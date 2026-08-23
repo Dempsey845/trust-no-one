@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://qmi5r0u7w7qj" path="res://Player/player.gd" id="1_l8h54"]
 [ext_resource type="PackedScene" uid="uid://c55b0ocsax1x7" path="res://Robot/arm_rig.tscn" id="2_4ntmi"]
+[ext_resource type="PackedScene" uid="uid://4vho3f6nsc82" path="res://Player/hitscan_tracer.tscn" id="2_gwnis"]
 [ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="3_btcbx"]
+[ext_resource type="PackedScene" uid="uid://ba86idjmg3t1x" path="res://Robot/Projectile/robot_projectile_hit.tscn" id="3_k53q1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -83,6 +85,8 @@ _data = {
 
 [node name="Player" type="CharacterBody3D" unique_id=145469176]
 script = ExtResource("1_l8h54")
+tracer_scene = ExtResource("2_gwnis")
+hit_scene = ExtResource("3_k53q1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1211590493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -100,6 +104,10 @@ target_position = Vector3(0, 0, -100)
 
 [node name="ArmRig" parent="Head/Camera3D/Arms" unique_id=1692403326 instance=ExtResource("2_4ntmi")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.2, -0.23, 0)
+
+[node name="RifleMuzzle" type="Marker3D" parent="Head/Camera3D/Arms/ArmRig" unique_id=1295755748]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.940697e-08, 0.08296573, 0.6249552)
 
 [node name="ArmAnimationPlayer" type="AnimationPlayer" parent="Head/Camera3D/Arms/ArmRig" unique_id=10531658]
 libraries/ = SubResource("AnimationLibrary_gwnis")

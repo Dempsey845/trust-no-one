@@ -23,6 +23,8 @@ extends CharacterBody3D
 @export_category("Shooting")
 @export var shot_damage: float = 10.0
 @export var shots_per_second: float = 4.0
+@export var tracer_scene: PackedScene
+@export var hit_scene: PackedScene
 
 @export_category("Arm Sway")
 @export var sway_rotation_amount: float = 1.5
@@ -51,6 +53,7 @@ extends CharacterBody3D
 @onready var arms: Node3D = $Head/Camera3D/Arms
 @onready var arm_animation_player: AnimationPlayer = $Head/Camera3D/Arms/ArmRig/ArmAnimationPlayer
 @onready var shoot_ray_cast: RayCast3D = $Head/Camera3D/ShootRayCast
+@onready var rifle_muzzle: Marker3D = %RifleMuzzle
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
@@ -222,16 +225,47 @@ func _handle_shooting(delta: float) -> void:
 func _fire_shot() -> void:
 	arm_animation_player.play("recoil")
 
-	shoot_ray_cast.force_raycast_update()
+	var trace_end := shoot_ray_cast.to_global(
+		shoot_ray_cast.target_position
+	)
 
-	if not shoot_ray_cast.is_colliding():
+	if shoot_ray_cast.is_colliding():
+		trace_end = shoot_ray_cast.get_collision_point()
+
+		var hit_effect = hit_scene.instantiate()
+		get_tree().current_scene.add_child(hit_effect)
+		hit_effect.global_position = trace_end
+
+		var target := shoot_ray_cast.get_collider()
+
+		if target.has_method("take_hit"):
+			target.take_hit(shot_damage)
+
+	_create_tracer(
+		rifle_muzzle.global_position,
+		trace_end
+	)
+	
+func _create_tracer(
+	start_position: Vector3,
+	end_position: Vector3
+) -> void:
+	if not is_instance_valid(tracer_scene):
 		return
 
-	var target := shoot_ray_cast.get_collider()
+	var tracer := tracer_scene.instantiate()
 
-	if target.has_method("take_hit"):
-		target.take_hit(shot_damage)
-	
+	if tracer is not HitscanTracer:
+		tracer.queue_free()
+		return
+
+	get_tree().current_scene.add_child(tracer)
+
+	tracer.setup(
+		start_position,
+		end_position
+	)
+
 func _apply_arm_sway_input(
 	yaw_amount: float,
 	pitch_amount: float

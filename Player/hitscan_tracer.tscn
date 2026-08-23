@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://4vho3f6nsc82"]
+
+[ext_resource type="Script" uid="uid://cg3cwf2k6meuo" path="res://Player/hitscan_tracer.gd" id="1_tracer"]
+
+[sub_resource type="StandardMaterial3D" id="Material_tracer"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.25, 0.9, 1, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tracer"]
+material = SubResource("Material_tracer")
+size = Vector3(0.025, 0.025, 1)
+
+[node name="HitscanTracer" type="Node3D" unique_id=819895424]
+script = ExtResource("1_tracer")
+
+[node name="TracerMesh" type="MeshInstance3D" parent="." unique_id=430730230]
+mesh = SubResource("BoxMesh_tracer")
