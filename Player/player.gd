@@ -24,15 +24,52 @@ extends CharacterBody3D
 @export var shot_damage: float = 1.0
 @export var shots_per_second: float = 4.0
 
+@export_category("Arm Sway")
+@export var sway_rotation_amount: float = 1.5
+@export var sway_roll_amount: float = 0.75
+@export var sway_position_amount: float = 0.035
+@export var sway_follow_speed: float = 12.0
+@export var sway_return_speed: float = 8.0
+@export var maximum_sway_rotation: float = 6.0
+@export var maximum_sway_position: float = 0.08
+
+@export_category("Movement Bob")
+@export var bob_frequency: float = 1.8
+@export var bob_vertical_amount: float = 0.035
+@export var bob_horizontal_amount: float = 0.025
+@export var bob_rotation_amount: float = 0.8
+@export var bob_transition_speed: float = 8.0
+
+@export_category("Idle Breathing")
+@export var breathing_frequency: float = 0.25
+@export var breathing_vertical_amount: float = 0.012
+@export var breathing_horizontal_amount: float = 0.004
+@export var breathing_rotation_amount: float = 0.25
+
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var arms: Node3D = $Head/Camera3D/Arms
+@onready var arm_animation_player: AnimationPlayer = $Head/Camera3D/Arms/ArmRig/ArmAnimationPlayer
 @onready var shoot_ray_cast: RayCast3D = $Head/Camera3D/ShootRayCast
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
 
+var arms_start_position: Vector3
+var arms_start_rotation: Vector3
+
+var arm_sway_rotation_target: Vector3 = Vector3.ZERO
+var arm_sway_position_target: Vector3 = Vector3.ZERO
+
+var bob_time: float = 0.0
+var breathing_time: float = 0.0
+var bob_weight: float = 0.0
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	arms_start_position = arms.position
+	arms_start_rotation = arms.rotation
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -47,6 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_arm_sway(delta)
 	_apply_controller_look(delta)
 	_apply_gravity(delta)
 	_handle_jump()
@@ -156,6 +194,11 @@ func _rotate_camera(
 
 	head.rotation.x = camera_pitch
 
+	_apply_arm_sway_input(
+		yaw_amount,
+		pitch_amount
+	)
+
 
 func _toggle_mouse_capture() -> void:
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -177,6 +220,8 @@ func _handle_shooting(delta: float) -> void:
 
 
 func _fire_shot() -> void:
+	arm_animation_player.play("recoil")
+
 	shoot_ray_cast.force_raycast_update()
 
 	if not shoot_ray_cast.is_colliding():
@@ -186,3 +231,181 @@ func _fire_shot() -> void:
 
 	if target.has_method("take_hit"):
 		target.take_hit(shot_damage)
+	
+func _apply_arm_sway_input(
+	yaw_amount: float,
+	pitch_amount: float
+) -> void:
+	var maximum_rotation := deg_to_rad(
+		maximum_sway_rotation
+	)
+
+	arm_sway_rotation_target.x = clamp(
+		pitch_amount * sway_rotation_amount,
+		-maximum_rotation,
+		maximum_rotation
+	)
+
+	arm_sway_rotation_target.y = clamp(
+		yaw_amount * sway_rotation_amount,
+		-maximum_rotation,
+		maximum_rotation
+	)
+
+	arm_sway_rotation_target.z = clamp(
+		yaw_amount * sway_roll_amount,
+		-maximum_rotation,
+		maximum_rotation
+	)
+
+	arm_sway_position_target.x = clamp(
+		-yaw_amount * sway_position_amount,
+		-maximum_sway_position,
+		maximum_sway_position
+	)
+
+	arm_sway_position_target.y = clamp(
+		pitch_amount * sway_position_amount,
+		-maximum_sway_position,
+		maximum_sway_position
+	)
+
+
+func _update_arm_sway(delta: float) -> void:
+	var follow_weight: float = 1.0 - exp(
+		-sway_follow_speed * delta
+	)
+
+	var return_weight: float = 1.0 - exp(
+		-sway_return_speed * delta
+	)
+
+	var movement_offset: Dictionary = _get_movement_bob(delta)
+	var breathing_offset: Dictionary = _get_breathing_offset(delta)
+
+	var target_position = (
+		arms_start_position
+		+ arm_sway_position_target
+		+ movement_offset.position
+		+ breathing_offset.position
+	)
+
+	var target_rotation = (
+		arms_start_rotation
+		+ arm_sway_rotation_target
+		+ movement_offset.rotation
+		+ breathing_offset.rotation
+	)
+
+	arms.position = arms.position.lerp(
+		target_position,
+		follow_weight
+	)
+
+	arms.rotation = arms.rotation.lerp(
+		target_rotation,
+		follow_weight
+	)
+
+	arm_sway_rotation_target = (
+		arm_sway_rotation_target.lerp(
+			Vector3.ZERO,
+			return_weight
+		)
+	)
+
+	arm_sway_position_target = (
+		arm_sway_position_target.lerp(
+			Vector3.ZERO,
+			return_weight
+		)
+	)
+
+func _get_movement_bob(delta: float) -> Dictionary:
+	var horizontal_velocity: Vector2 = Vector2(
+		velocity.x,
+		velocity.z
+	)
+
+	var horizontal_speed: float = horizontal_velocity.length()
+
+	var is_moving: bool = (
+		is_on_floor()
+		and horizontal_speed > 0.1
+	)
+
+	var target_bob_weight: float = 1.0 if is_moving else 0.0
+
+	bob_weight = move_toward(
+		bob_weight,
+		target_bob_weight,
+		bob_transition_speed * delta
+	)
+
+	if is_moving:
+		var speed_ratio: float = clampf(
+			horizontal_speed / move_speed,
+			0.0,
+			1.25
+		)
+
+		bob_time += (
+			delta
+			* bob_frequency
+			* TAU
+			* speed_ratio
+		)
+
+	var horizontal_wave: float = sin(bob_time)
+	var vertical_wave = abs(sin(bob_time))
+
+	var position_offset: Vector3 = Vector3(
+		horizontal_wave * bob_horizontal_amount,
+		vertical_wave * bob_vertical_amount,
+		0.0
+	)
+
+	# The arms tilt slightly from side to side with each step.
+	var rotation_offset: Vector3 = Vector3(
+		0.0,
+		0.0,
+		deg_to_rad(
+			-horizontal_wave * bob_rotation_amount
+		)
+	)
+
+	return {
+		"position": position_offset * bob_weight,
+		"rotation": rotation_offset * bob_weight
+	}
+
+
+func _get_breathing_offset(delta: float) -> Dictionary:
+	breathing_time += (
+		delta
+		* breathing_frequency
+		* TAU
+	)
+
+	# Breathing fades out while movement bobbing fades in.
+	var breathing_weight: float = 1.0 - bob_weight
+	var breathing_wave: float = sin(breathing_time)
+
+	var position_offset: Vector3 = Vector3(
+		breathing_wave * breathing_horizontal_amount,
+		breathing_wave * breathing_vertical_amount,
+		0.0
+	)
+
+	var rotation_offset: Vector3 = Vector3(
+		deg_to_rad(
+			breathing_wave * breathing_rotation_amount
+		),
+		0.0,
+		0.0
+	)
+
+	return {
+		"position": position_offset * breathing_weight,
+		"rotation": rotation_offset * breathing_weight
+	}

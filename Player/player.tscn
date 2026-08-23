@@ -1,8 +1,70 @@
 [gd_scene format=3 uid="uid://cgkxtgf0ero5r"]
 
 [ext_resource type="Script" uid="uid://qmi5r0u7w7qj" path="res://Player/player.gd" id="1_l8h54"]
+[ext_resource type="PackedScene" uid="uid://c55b0ocsax1x7" path="res://Robot/arm_rig.tscn" id="2_4ntmi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
+
+[sub_resource type="Animation" id="Animation_4ntmi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.2, -0.23, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_btcbx"]
+resource_name = "recoil"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -3.1415927, 0), Vector3(-0.08726646, -3.1415927, 0), Vector3(0, -3.1415927, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, -0.23, 0), Vector3(0.2, -0.23, 0.05), Vector3(0.2, -0.23, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gwnis"]
+_data = {
+&"RESET": SubResource("Animation_4ntmi"),
+&"recoil": SubResource("Animation_btcbx")
+}
 
 [node name="Player" type="CharacterBody3D" unique_id=145469176]
 script = ExtResource("1_l8h54")
@@ -12,9 +74,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_xrivr")
 
 [node name="Head" type="Node3D" parent="." unique_id=259015274]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8000001, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1256805540]
 
 [node name="ShootRayCast" type="RayCast3D" parent="Head/Camera3D" unique_id=293007590]
 target_position = Vector3(0, 0, -100)
+
+[node name="Arms" type="Node3D" parent="Head/Camera3D" unique_id=1567192474]
+
+[node name="ArmRig" parent="Head/Camera3D/Arms" unique_id=1692403326 instance=ExtResource("2_4ntmi")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.2, -0.23, 0)
+
+[node name="ArmAnimationPlayer" type="AnimationPlayer" parent="Head/Camera3D/Arms/ArmRig" unique_id=10531658]
+libraries/ = SubResource("AnimationLibrary_gwnis")

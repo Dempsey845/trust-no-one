@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c55b0ocsax1x7"]
+
+[ext_resource type="PackedScene" uid="uid://csaabvhfj7lxx" path="res://Player/ArmRig.glb" id="1_gp5af"]
+
+[node name="ArmRig" unique_id=1692403326 instance=ExtResource("1_gp5af")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(969316795) index="0" unique_id=1918109911]
+bones/0/rotation = Quaternion(0.5719097, -0.5882527, -0.39854115, 0.40993032)
+bones/1/rotation = Quaternion(0.08953625, -0.0020798168, -0.0049281386, 0.9959692)
+bones/4/rotation = Quaternion(0.44657362, 0.45933497, 0.5352456, 0.5505412)
+bones/5/rotation = Quaternion(0.7133836, 0.016570698, 0.003466248, 0.7005692)
+
+[node name="Cylinder" parent="Armature/Skeleton3D" index="0" unique_id=1005607139]
+cast_shadow = 0
+
+[node name="Rifle" parent="." index="1" unique_id=1035321067]
+cast_shadow = 0
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=722938610]
+autoplay = &"RifleHold"
