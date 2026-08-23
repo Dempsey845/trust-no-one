@@ -20,11 +20,16 @@ extends CharacterBody3D
 @export var minimum_pitch: float = -85.0
 @export var maximum_pitch: float = 85.0
 
+@export_category("Shooting")
+@export var shot_damage: float = 1.0
+@export var shots_per_second: float = 4.0
+
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var shoot_ray_cast: RayCast3D = $Head/Camera3D/ShootRayCast
 
 var camera_pitch: float = 0.0
-
+var shot_cooldown: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -46,6 +51,7 @@ func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
 	_handle_jump()
 	_handle_movement(delta)
+	_handle_shooting(delta)
 
 	move_and_slide()
 
@@ -156,3 +162,27 @@ func _toggle_mouse_capture() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+func _handle_shooting(delta: float) -> void:
+	shot_cooldown = maxf(shot_cooldown - delta, 0.0)
+
+	if not Input.is_action_pressed("shoot"):
+		return
+
+	if shot_cooldown > 0.0:
+		return
+
+	shot_cooldown = 1.0 / shots_per_second
+	_fire_shot()
+
+
+func _fire_shot() -> void:
+	shoot_ray_cast.force_raycast_update()
+
+	if not shoot_ray_cast.is_colliding():
+		return
+
+	var target := shoot_ray_cast.get_collider()
+
+	if target.has_method("take_hit"):
+		target.take_hit(shot_damage)

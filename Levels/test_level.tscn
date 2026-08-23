@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://do13lev5l8ccl"]
 
 [ext_resource type="PackedScene" uid="uid://cgkxtgf0ero5r" path="res://Player/player.tscn" id="1_ormqy"]
+[ext_resource type="PackedScene" uid="uid://o1dedc0gr8j2" path="res://Robot/robot.tscn" id="2_00vsl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ormqy"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -13,6 +14,12 @@ sky_material = SubResource("ProceduralSkyMaterial_ormqy")
 background_mode = 2
 sky = SubResource("Sky_00vsl")
 glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nkalu"]
+albedo_color = Color(0.32172796, 0.32172796, 0.32172796, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4k50d"]
+albedo_color = Color(0, 0.5464594, 0.93258214, 1)
 
 [node name="TestLevel" type="Node3D" unique_id=106299527]
 
@@ -29,5 +36,18 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=916328116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 size = Vector3(100, 0.5, 100)
+material = SubResource("StandardMaterial3D_nkalu")
 
 [node name="Player" parent="." unique_id=145469176 instance=ExtResource("1_ormqy")]
+
+[node name="Robot" parent="." unique_id=439297142 instance=ExtResource("2_00vsl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="Robot2" parent="." unique_id=1335348580 instance=ExtResource("2_00vsl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8)
+is_corrupted = false
+
+[node name="MeshInstance3D" parent="Robot2" index="1" unique_id=279430051]
+material_override = SubResource("StandardMaterial3D_4k50d")
+
+[editable path="Robot2"]
