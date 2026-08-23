@@ -51,6 +51,11 @@ enum State {
 @export var follow_distance: float = 3.0
 @export var maximum_follow_distance: float = 25.0
 
+@export_category("Navigation")
+@export var navigation_update_interval: float = 0.2
+@export var navigation_target_threshold: float = 0.75
+@export var waypoint_reached_distance: float = 1.25
+
 @export_category("Combat")
 @export var projectile_scene: PackedScene
 @export var projectile_speed: float = 18.0
@@ -72,6 +77,10 @@ var current_state: State = State.STUNNED
 var current_health: float
 var cleansing_progress: float = 0.0
 
+var navigation_update_timer: float = 0.0
+var last_navigation_target: Vector3
+var has_navigation_target: bool = false
+
 var current_target: Node3D
 var attack_cooldown: float = 0.0
 var search_cooldown: float = 0.0
@@ -83,7 +92,10 @@ func _ready() -> void:
 	current_health = maximum_health
 
 	if is_instance_valid(navigation_agent):
-		navigation_agent.path_desired_distance = 0.5
+		navigation_agent.path_desired_distance = (
+			waypoint_reached_distance
+		)
+
 		navigation_agent.target_desired_distance = 1.5
 
 	_set_allegiance(starting_allegiance)
@@ -252,8 +264,11 @@ func _change_state(new_state: State) -> void:
 	match current_state:
 		State.FOLLOWING:
 			current_target = null
+			has_navigation_target = false
 
 		State.CHASING:
+			has_navigation_target = false
+
 			if not _is_valid_opponent(current_target):
 				current_target = _find_nearest_opponent()
 
@@ -262,12 +277,14 @@ func _change_state(new_state: State) -> void:
 
 		State.CORRUPTING:
 			current_target = null
+			has_navigation_target = false
 			corruption_timer = corruption_duration
 			velocity.x = 0.0
 			velocity.z = 0.0
 
 		State.STUNNED:
 			current_target = null
+			has_navigation_target = false
 
 	state_changed.emit(current_state)
 
@@ -534,22 +551,37 @@ func _is_valid_opponent(target) -> bool:
 	return true
 
 
-func _move_towards_position(
-	target_position: Vector3,
-	delta: float
-) -> void:
+func _move_towards_position(target_position: Vector3, delta: float) -> void:
 	var direction: Vector3
 
 	if is_instance_valid(navigation_agent):
-		navigation_agent.target_position = target_position
+		_update_navigation_target(
+			target_position
+		)
 
-		var next_position := navigation_agent.get_next_path_position()
+		if navigation_agent.is_navigation_finished():
+			_slow_down(delta)
+			return
 
-		direction = next_position - global_position
+		var next_position := (
+			navigation_agent.get_next_path_position()
+		)
+
+		direction = (
+			next_position - global_position
+		)
+
+		direction.y = 0.0
+
+		if direction.length_squared() <= 0.04:
+			_slow_down(delta)
+			return
 	else:
-		direction = target_position - global_position
+		direction = (
+			target_position - global_position
+		)
 
-	direction.y = 0.0
+		direction.y = 0.0
 
 	if direction.length_squared() <= 0.001:
 		_slow_down(delta)
@@ -572,10 +604,29 @@ func _move_towards_position(
 	)
 
 	_rotate_towards_position(
-		target_position,
+		global_position + direction,
 		delta
 	)
 
+func _update_navigation_target(target_position: Vector3) -> void:
+	var target_moved_enough := (
+		not has_navigation_target
+		or last_navigation_target.distance_squared_to(
+			target_position
+		) > navigation_target_threshold * navigation_target_threshold
+	)
+
+	if (
+		not target_moved_enough
+		and navigation_update_timer > 0.0
+	):
+		return
+
+	navigation_agent.target_position = target_position
+
+	last_navigation_target = target_position
+	has_navigation_target = true
+	navigation_update_timer = navigation_update_interval
 
 func _slow_down(delta: float) -> void:
 	velocity.x = move_toward(
@@ -647,7 +698,7 @@ func _try_attack(target: Node3D) -> void:
 
 	_spawn_projectile(
 		origin,
-		target_position
+		target_position + Vector3.UP/2
 	)
 
 
@@ -768,6 +819,11 @@ func _update_cooldowns(delta: float) -> void:
 
 	search_cooldown = maxf(
 		search_cooldown - delta,
+		0.0
+	)
+
+	navigation_update_timer = maxf(
+		navigation_update_timer - delta,
 		0.0
 	)
 

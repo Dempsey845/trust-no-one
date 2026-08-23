@@ -8,6 +8,9 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
 [node name="Robot" type="CharacterBody3D" unique_id=439297142 node_paths=PackedStringArray("navigation_agent", "muzzle", "muzzle_left", "muzzle_right", "muzzle_flash", "visual") groups=["hostile_robots", "robot_companions"]]
+floor_constant_speed = true
+floor_max_angle = 1.0471976
+floor_snap_length = 0.6
 script = ExtResource("1_nkalu")
 navigation_agent = NodePath("NavigationAgent3D")
 muzzle = NodePath("RobotVisual/Muzzle")
@@ -19,6 +22,7 @@ projectile_scene = ExtResource("2_rex5l")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1702662431]
 avoidance_enabled = true
+debug_enabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=560716467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

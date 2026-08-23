@@ -73,24 +73,19 @@ func _on_body_entered(body: Node3D) -> void:
 	if body == source_robot:
 		return
 
+	has_hit = true
+
 	if hostile_projectile:
-		if not _is_valid_hostile_target(body):
-			return
-
-		if body.has_method("take_damage"):
-			has_hit = true
-			body.take_damage(damage)
-			_create_hit_effect()
-			queue_free()
+		if _is_valid_hostile_target(body):
+			if body.has_method("take_damage"):
+				body.take_damage(damage)
 	else:
-		if not body.is_in_group("hostile_robots"):
-			return
+		if body.is_in_group("hostile_robots"):
+			if body.has_method("take_hit"):
+				body.take_hit(damage)
 
-		if body.has_method("take_hit"):
-			has_hit = true
-			body.take_hit(damage)
-			_create_hit_effect()
-			queue_free()
+	_create_hit_effect()
+	queue_free()
 
 
 func _is_valid_hostile_target(body: Node3D) -> bool:
