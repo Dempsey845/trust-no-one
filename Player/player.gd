@@ -48,12 +48,13 @@ extends CharacterBody3D
 @export var breathing_horizontal_amount: float = 0.004
 @export var breathing_rotation_amount: float = 0.25
 
-@onready var head: Node3D = $Head
-@onready var camera: Camera3D = $Head/Camera3D
-@onready var arms: Node3D = $Head/Camera3D/Arms
-@onready var arm_animation_player: AnimationPlayer = $Head/Camera3D/Arms/ArmRig/ArmAnimationPlayer
-@onready var shoot_ray_cast: RayCast3D = $Head/Camera3D/ShootRayCast
+@onready var head: Node3D = %Head
+@onready var camera: Camera3D = %Camera3D
+@onready var arms: Node3D = %Arms
+@onready var arm_animation_player: AnimationPlayer = %ArmAnimationPlayer
+@onready var shoot_ray_cast: RayCast3D = %ShootRayCast
 @onready var rifle_muzzle: Marker3D = %RifleMuzzle
+@onready var ads_animation_player: AnimationPlayer = $Head/Camera3D/ADS/ADS_AnimationPlayer
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
@@ -68,6 +69,8 @@ var bob_time: float = 0.0
 var breathing_time: float = 0.0
 var bob_weight: float = 0.0
 
+var is_aiming: bool = false
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -76,6 +79,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	_handle_ads_input(event)
+	
 	if event is InputEventMouseMotion:
 		_rotate_camera(
 			event.relative.x * mouse_sensitivity,
@@ -265,6 +270,59 @@ func _create_tracer(
 		start_position,
 		end_position
 	)
+
+func _handle_ads_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ads"):
+		_start_ads()
+
+	if event.is_action_released("ads"):
+		_stop_ads()
+
+
+func _start_ads() -> void:
+	if is_aiming:
+		return
+
+	is_aiming = true
+
+	var previous_position := (
+		ads_animation_player.current_animation_position
+	)
+
+	var was_playing_ads := (
+		ads_animation_player.current_animation == "ads"
+	)
+
+	ads_animation_player.play("ads")
+
+	if was_playing_ads:
+		ads_animation_player.seek(
+			previous_position,
+			true
+		)
+
+
+func _stop_ads() -> void:
+	if not is_aiming:
+		return
+
+	is_aiming = false
+
+	var previous_position := (
+		ads_animation_player.current_animation_position
+	)
+
+	var was_playing_ads := (
+		ads_animation_player.current_animation == "ads"
+	)
+
+	ads_animation_player.play_backwards("ads")
+
+	if was_playing_ads:
+		ads_animation_player.seek(
+			previous_position,
+			true
+		)
 
 func _apply_arm_sway_input(
 	yaw_amount: float,

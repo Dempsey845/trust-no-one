@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://4vho3f6nsc82" path="res://Player/hitscan_tracer.tscn" id="2_gwnis"]
 [ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="3_btcbx"]
 [ext_resource type="PackedScene" uid="uid://ba86idjmg3t1x" path="res://Robot/Projectile/robot_projectile_hit.tscn" id="3_k53q1"]
+[ext_resource type="Texture2D" uid="uid://bu6t1cj05roxb" path="res://Player/Crosshair.png" id="6_fhl08"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -83,6 +84,43 @@ _data = {
 &"recoil": SubResource("Animation_btcbx")
 }
 
+[sub_resource type="Animation" id="Animation_k53q1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fhl08"]
+resource_name = "ads"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.15, 0.02, 0.055)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtle1"]
+_data = {
+&"RESET": SubResource("Animation_k53q1"),
+&"ads": SubResource("Animation_fhl08")
+}
+
 [node name="Player" type="CharacterBody3D" unique_id=145469176]
 script = ExtResource("1_l8h54")
 tracer_scene = ExtResource("2_gwnis")
@@ -93,41 +131,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_xrivr")
 
 [node name="Head" type="Node3D" parent="." unique_id=259015274]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8000001, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1256805540]
+unique_name_in_owner = true
+near = 0.001
 
 [node name="ShootRayCast" type="RayCast3D" parent="Head/Camera3D" unique_id=293007590]
+unique_name_in_owner = true
 target_position = Vector3(0, 0, -100)
 
-[node name="Arms" type="Node3D" parent="Head/Camera3D" unique_id=1567192474]
+[node name="ADS" type="Node3D" parent="Head/Camera3D" unique_id=1063441026]
+unique_name_in_owner = true
 
-[node name="ArmRig" parent="Head/Camera3D/Arms" unique_id=1692403326 instance=ExtResource("2_4ntmi")]
+[node name="Arms" type="Node3D" parent="Head/Camera3D/ADS" unique_id=1567192474]
+unique_name_in_owner = true
+
+[node name="ArmRig" parent="Head/Camera3D/ADS/Arms" unique_id=1692403326 instance=ExtResource("2_4ntmi")]
 transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.2, -0.23, 0)
 
-[node name="RifleMuzzle" type="Marker3D" parent="Head/Camera3D/Arms/ArmRig" unique_id=1295755748]
+[node name="RifleMuzzle" type="Marker3D" parent="Head/Camera3D/ADS/Arms/ArmRig" unique_id=1295755748]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.940697e-08, 0.08296573, 0.6249552)
 
-[node name="ArmAnimationPlayer" type="AnimationPlayer" parent="Head/Camera3D/Arms/ArmRig" unique_id=10531658]
+[node name="ArmAnimationPlayer" type="AnimationPlayer" parent="Head/Camera3D/ADS/Arms/ArmRig" unique_id=10531658]
+unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_gwnis")
 
-[node name="MuzzleFlash" parent="Head/Camera3D/Arms/ArmRig" unique_id=110077241 instance=ExtResource("3_btcbx")]
+[node name="MuzzleFlash" parent="Head/Camera3D/ADS/Arms/ArmRig" unique_id=110077241 instance=ExtResource("3_btcbx")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.940697e-08, 0.08296573, 0.6249552)
+
+[node name="ADS_AnimationPlayer" type="AnimationPlayer" parent="Head/Camera3D/ADS" unique_id=2138884160]
+libraries/ = SubResource("AnimationLibrary_vtle1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=249735979]
 
-[node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=213973488]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=632224682]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-color = Color(0.44291076, 0.44291076, 0.44291073, 0.15686275)
+texture = ExtResource("6_fhl08")
+expand_mode = 2
+stretch_mode = 5
