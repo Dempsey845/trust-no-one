@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cgkxtgf0ero5r" path="res://Player/player.tscn" id="1_ormqy"]
 [ext_resource type="PackedScene" uid="uid://o1dedc0gr8j2" path="res://Robot/robot.tscn" id="2_00vsl"]
+[ext_resource type="PackedScene" uid="uid://s1hm1ek2nvr5" path="res://Robot/Robot.glb" id="3_4k50d"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ormqy"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -49,5 +50,8 @@ is_corrupted = false
 
 [node name="MeshInstance3D" parent="Robot2" index="1" unique_id=279430051]
 material_override = SubResource("StandardMaterial3D_4k50d")
+
+[node name="Robot3" parent="." unique_id=1027638477 instance=ExtResource("3_4k50d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
 [editable path="Robot2"]
