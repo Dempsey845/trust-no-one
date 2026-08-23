@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://c83m8wp86128y"]
+
+[ext_resource type="Script" uid="uid://cgch8su2riufk" path="res://Rifle/muzzle_flash.gd" id="1_8ebt0"]
+[ext_resource type="Shader" uid="uid://cb31t11kmyr76" path="res://Rifle/flash_core.gdshader" id="1_nqdyk"]
+[ext_resource type="Shader" uid="uid://bykwme1yln8jr" path="res://Rifle/side_sparks.gdshader" id="1_wohkr"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcess_flash_core"]
+direction = Vector3(0, 0, -1)
+spread = 10.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.8
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash_core"]
+render_priority = 3
+shader = ExtResource("1_nqdyk")
+shader_parameter/centre_color = Color(0.85, 1, 1, 1)
+shader_parameter/edge_color = Color(0, 0.45, 1, 1)
+shader_parameter/emission_strength = 12.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_flash_core"]
+material = SubResource("ShaderMaterial_flash_core")
+size = Vector2(0.42, 0.42)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcess_energy_streak"]
+particle_flag_align_y = true
+direction = Vector3(0, 0, -1)
+spread = 24.0
+initial_velocity_min = 6.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_energy_streak"]
+render_priority = 2
+shader = ExtResource("1_wohkr")
+shader_parameter/inner_color = Color(0.75, 1, 1, 1)
+shader_parameter/outer_color = Color(0, 0.35, 1, 1)
+shader_parameter/emission_strength = 7.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_energy_streak"]
+material = SubResource("ShaderMaterial_energy_streak")
+size = Vector2(0.11, 0.48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcess_side_sparks"]
+particle_flag_align_y = true
+direction = Vector3(0, 0, -1)
+spread = 70.0
+initial_velocity_min = 3.0
+initial_velocity_max = 7.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.65
+
+[node name="MuzzleFlash" type="Node3D" unique_id=110077241]
+script = ExtResource("1_8ebt0")
+
+[node name="FlashCore" type="GPUParticles3D" parent="." unique_id=426501222]
+emitting = false
+amount = 3
+lifetime = 0.11
+one_shot = true
+explosiveness = 1.0
+randomness = 0.15
+visibility_aabb = AABB(-1, -1, -2, 2, 2, 3)
+local_coords = true
+process_material = SubResource("ParticleProcess_flash_core")
+draw_pass_1 = SubResource("QuadMesh_flash_core")
+
+[node name="EnergyStreaks" type="GPUParticles3D" parent="." unique_id=130984330]
+emitting = false
+amount = 12
+lifetime = 0.16
+one_shot = true
+explosiveness = 1.0
+randomness = 0.35
+visibility_aabb = AABB(-2, -2, -4, 4, 4, 5)
+local_coords = true
+process_material = SubResource("ParticleProcess_energy_streak")
+draw_pass_1 = SubResource("QuadMesh_energy_streak")
+
+[node name="SideSparks" type="GPUParticles3D" parent="." unique_id=176762798]
+emitting = false
+amount = 9
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+randomness = 0.55
+visibility_aabb = AABB(-2, -2, -3, 4, 4, 4)
+local_coords = true
+process_material = SubResource("ParticleProcess_side_sparks")
+draw_pass_1 = SubResource("QuadMesh_energy_streak")
