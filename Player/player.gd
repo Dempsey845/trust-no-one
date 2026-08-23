@@ -55,6 +55,7 @@ extends CharacterBody3D
 @onready var shoot_ray_cast: RayCast3D = %ShootRayCast
 @onready var rifle_muzzle: Marker3D = %RifleMuzzle
 @onready var ads_animation_player: AnimationPlayer = $Head/Camera3D/ADS/ADS_AnimationPlayer
+@onready var player_health: PlayerHealth = %PlayerHealth
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
@@ -80,7 +81,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	_handle_ads_input(event)
-	
+
 	if event is InputEventMouseMotion:
 		_rotate_camera(
 			event.relative.x * mouse_sensitivity,
@@ -101,6 +102,8 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+func take_damage(amount: float) -> void:
+	player_health.take_damage(amount)
 
 func _handle_movement(delta: float) -> void:
 	var input_direction: Vector2 = Input.get_vector(

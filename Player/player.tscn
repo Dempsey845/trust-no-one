@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://4vho3f6nsc82" path="res://Player/hitscan_tracer.tscn" id="2_gwnis"]
 [ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="3_btcbx"]
 [ext_resource type="PackedScene" uid="uid://ba86idjmg3t1x" path="res://Robot/Projectile/robot_projectile_hit.tscn" id="3_k53q1"]
+[ext_resource type="Script" uid="uid://crrlcx4i7kob1" path="res://Player/player_health.gd" id="4_od3ui"]
 [ext_resource type="Texture2D" uid="uid://bu6t1cj05roxb" path="res://Player/Crosshair.png" id="6_fhl08"]
 [ext_resource type="PackedScene" uid="uid://dsfu1vlbk40cq" path="res://Player/player_health_ui.tscn" id="7_vtle1"]
 
@@ -126,6 +127,11 @@ _data = {
 script = ExtResource("1_l8h54")
 tracer_scene = ExtResource("2_gwnis")
 hit_scene = ExtResource("3_k53q1")
+
+[node name="PlayerHealth" type="Node" parent="." unique_id=1376782443 node_paths=PackedStringArray("health_ui")]
+unique_name_in_owner = true
+script = ExtResource("4_od3ui")
+health_ui = NodePath("../CanvasLayer/PlayerHealthUI")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1211590493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
