@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="4_a7iy4"]
 [ext_resource type="Texture2D" uid="uid://xnn3co2j35mk" path="res://Robot/companion_marker.png" id="5_mlww3"]
 [ext_resource type="Script" uid="uid://bnb6rc8dlrnjm" path="res://Robot/companion_marker.gd" id="6_64d3u"]
+[ext_resource type="PackedScene" uid="uid://75mnn55wx5hm" path="res://Robot/robot_corrupted_particles.tscn" id="7_kikmx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -156,3 +157,6 @@ corrupted_emission_color = Color(1, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CompanionMarker" unique_id=162276202]
 libraries/ = SubResource("AnimationLibrary_kikmx")
+
+[node name="RobotCorruptedParticles" parent="." unique_id=1668536335 instance=ExtResource("7_kikmx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
