@@ -2,10 +2,116 @@
 
 [ext_resource type="Script" uid="uid://k40627w1f5v8" path="res://Robot/robot.gd" id="1_nkalu"]
 [ext_resource type="PackedScene" uid="uid://b88ior3g6o2w2" path="res://Robot/robot_visual.tscn" id="2_7isc1"]
-[ext_resource type="PackedScene" path="res://Robot/robot_projectile.tscn" id="2_rex5l"]
+[ext_resource type="PackedScene" uid="uid://2skdhgamuc8r" path="res://Robot/robot_projectile.tscn" id="2_rex5l"]
 [ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="4_a7iy4"]
+[ext_resource type="Texture2D" uid="uid://xnn3co2j35mk" path="res://Robot/companion_marker.png" id="5_mlww3"]
+[ext_resource type="Script" uid="uid://bnb6rc8dlrnjm" path="res://Robot/companion_marker.gd" id="6_64d3u"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13qdw"]
+resource_local_to_scene = true
+transparency = 1
+albedo_texture = ExtResource("5_mlww3")
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 4.0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_xrivr"]
+material = SubResource("StandardMaterial3D_13qdw")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_mlww3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.5, 0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_kikmx"]
+resource_name = "hit"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:transparency")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.5, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.2, 1.2, 1.2), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_64d3u"]
+resource_name = "show"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:transparency")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.5, 0.5, 0.5), Vector3(1.2, 1.2, 1.2), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kikmx"]
+_data = {
+&"RESET": SubResource("Animation_mlww3"),
+&"hit": SubResource("Animation_kikmx"),
+&"show": SubResource("Animation_64d3u")
+}
 
 [node name="Robot" type="CharacterBody3D" unique_id=439297142 node_paths=PackedStringArray("navigation_agent", "muzzle", "muzzle_left", "muzzle_right", "muzzle_flash", "visual") groups=["hostile_robots", "robot_companions"]]
 floor_constant_speed = true
@@ -40,3 +146,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3462669, 0.99641764, -0.79
 
 [node name="MuzzleRight" type="Marker3D" parent="RobotVisual" unique_id=388663120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37254936, 1, -0.79099643)
+
+[node name="CompanionMarker" type="MeshInstance3D" parent="." unique_id=1576232949]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 2.6, 0)
+transparency = 1.0
+mesh = SubResource("QuadMesh_xrivr")
+script = ExtResource("6_64d3u")
+corrupted_emission_color = Color(1, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CompanionMarker" unique_id=162276202]
+libraries/ = SubResource("AnimationLibrary_kikmx")

@@ -5,6 +5,7 @@ extends CharacterBody3D
 signal state_changed(new_state: State)
 signal allegiance_changed(new_allegiance: Allegiance)
 signal health_changed(current: float, maximum: float)
+signal damage_taken
 signal corruption_changed(current: float, required: float)
 signal fired(origin: Vector3, target_position: Vector3)
 signal corrupted
@@ -331,6 +332,7 @@ func take_damage(amount: float) -> void:
 	if current_health <= 0.0:
 		_start_corrupting()
 
+	damage_taken.emit()
 
 func take_hit(amount: float) -> void:
 	if amount <= 0.0:
