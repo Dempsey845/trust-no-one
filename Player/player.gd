@@ -231,7 +231,10 @@ func _handle_shooting(delta: float) -> void:
 
 
 func _fire_shot() -> void:
-	arm_animation_player.play("recoil")
+	if is_aiming:
+		arm_animation_player.play("recoil_ads")
+	else:
+		arm_animation_player.play("recoil")
 
 	var trace_end := shoot_ray_cast.to_global(
 		shoot_ray_cast.target_position
@@ -246,7 +249,7 @@ func _fire_shot() -> void:
 
 		var target := shoot_ray_cast.get_collider()
 
-		if target.has_method("take_hit"):
+		if is_instance_valid(target) and target.has_method("take_hit"):
 			target.take_hit(shot_damage)
 
 	_create_tracer(
