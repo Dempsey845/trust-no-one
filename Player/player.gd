@@ -288,9 +288,12 @@ func _start_ads() -> void:
 
 	is_aiming = true
 
-	var previous_position := (
-		ads_animation_player.current_animation_position
-	)
+	var previous_position: float
+
+	if ads_animation_player.current_animation == "":
+		previous_position = 0.0
+	else:
+		previous_position = ads_animation_player.current_animation_position
 
 	var was_playing_ads := (
 		ads_animation_player.current_animation == "ads"

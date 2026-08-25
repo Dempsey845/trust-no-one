@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://k40627w1f5v8" path="res://Robot/robot.gd" id="1_nkalu"]
 [ext_resource type="PackedScene" uid="uid://b88ior3g6o2w2" path="res://Robot/robot_visual.tscn" id="2_7isc1"]
-[ext_resource type="PackedScene" uid="uid://2skdhgamuc8r" path="res://Robot/robot_projectile.tscn" id="2_rex5l"]
+[ext_resource type="PackedScene" uid="uid://2skdhgamuc8r" path="res://Robot/Projectile/robot_projectile.tscn" id="2_rex5l"]
 [ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="4_a7iy4"]
-[ext_resource type="Texture2D" uid="uid://xnn3co2j35mk" path="res://Robot/companion_marker.png" id="5_mlww3"]
-[ext_resource type="Script" uid="uid://bnb6rc8dlrnjm" path="res://Robot/companion_marker.gd" id="6_64d3u"]
-[ext_resource type="PackedScene" uid="uid://75mnn55wx5hm" path="res://Robot/robot_corrupted_particles.tscn" id="7_kikmx"]
+[ext_resource type="Texture2D" uid="uid://xnn3co2j35mk" path="res://Robot/Companion/companion_marker.png" id="5_mlww3"]
+[ext_resource type="Script" uid="uid://bnb6rc8dlrnjm" path="res://Robot/Companion/companion_marker.gd" id="6_64d3u"]
+[ext_resource type="PackedScene" uid="uid://75mnn55wx5hm" path="res://Robot/Corruption/robot_corrupted_particles.tscn" id="7_kikmx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 

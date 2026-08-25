@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://75mnn55wx5hm"]
 
-[ext_resource type="Script" uid="uid://d2eew5qq4tug7" path="res://Robot/robot_corrupted_particles.gd" id="1_ds53j"]
-[ext_resource type="Shader" uid="uid://tys4ur2k8i87" path="res://Robot/corrupted_sparks.gdshader" id="2_g5lld"]
+[ext_resource type="Script" uid="uid://d2eew5qq4tug7" path="res://Robot/Corruption/robot_corrupted_particles.gd" id="1_ds53j"]
+[ext_resource type="Shader" uid="uid://tys4ur2k8i87" path="res://Robot/Corruption/corrupted_sparks.gdshader" id="2_g5lld"]
 
 [sub_resource type="Curve" id="Curve_ds53j"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.013020836, 0.039215684), 0.0, 0.0, 0, 0, Vector2(0.20572914, 1), 0.0, 0.0, 0, 0, Vector2(0.7421875, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

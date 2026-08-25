@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgkxtgf0ero5r"]
 
 [ext_resource type="Script" uid="uid://qmi5r0u7w7qj" path="res://Player/player.gd" id="1_l8h54"]
-[ext_resource type="PackedScene" uid="uid://c55b0ocsax1x7" path="res://Robot/arm_rig.tscn" id="2_4ntmi"]
+[ext_resource type="PackedScene" uid="uid://c55b0ocsax1x7" path="res://Player/arm_rig.tscn" id="2_4ntmi"]
 [ext_resource type="PackedScene" uid="uid://4vho3f6nsc82" path="res://Player/hitscan_tracer.tscn" id="2_gwnis"]
 [ext_resource type="PackedScene" uid="uid://c83m8wp86128y" path="res://Rifle/muzzle_flash.tscn" id="3_btcbx"]
 [ext_resource type="PackedScene" uid="uid://ba86idjmg3t1x" path="res://Robot/Projectile/robot_projectile_hit.tscn" id="3_k53q1"]

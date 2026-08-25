@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2skdhgamuc8r"]
 
-[ext_resource type="Script" uid="uid://bsu4hom22sgww" path="res://Robot/robot_projectile.gd" id="1_projectile"]
+[ext_resource type="Script" uid="uid://bsu4hom22sgww" path="res://Robot/Projectile/robot_projectile.gd" id="1_projectile"]
 
 [sub_resource type="StandardMaterial3D" id="Material_projectile"]
 transparency = 1
