@@ -25,6 +25,7 @@ extends CharacterBody3D
 @export var shots_per_second: float = 4.0
 @export var tracer_scene: PackedScene
 @export var hit_scene: PackedScene
+@onready var shoot_player: AudioStreamPlayer = $SoundEffects/ShootPlayer
 
 @export_category("Recoil")
 @export var recoil_x_rot: float = -5.0
@@ -338,6 +339,8 @@ func _set_recoil_weight(weight: float) -> void:
 
 func _fire_shot() -> void:
 	_play_recoil()
+
+	shoot_player.play()
 
 	var trace_end := shoot_ray_cast.to_global(
 		shoot_ray_cast.target_position

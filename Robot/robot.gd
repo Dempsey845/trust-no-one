@@ -73,6 +73,9 @@ enum State {
 @export var cleansing_required: float = 12.0
 @export var corrupted_health: float = 35.0
 
+@onready var hit_player: AudioStreamPlayer3D = $HitPlayer
+@onready var shoot_player: AudioStreamPlayer3D = $ShootPlayer
+
 var allegiance: Allegiance
 var current_state: State = State.STUNNED
 var current_health: float
@@ -314,7 +317,6 @@ func _set_allegiance(new_allegiance: Allegiance) -> void:
 func take_damage(amount: float) -> void:
 	if amount <= 0.0:
 		return
-
 	if current_state == State.CORRUPTING:
 		return
 
@@ -368,6 +370,8 @@ func take_hit(amount: float) -> void:
 		current_health,
 		maximum_health
 	)
+
+	hit_player.play()
 
 	if current_health <= 0.0:
 		_defeat()
@@ -717,6 +721,8 @@ func _spawn_projectile(
 	if not is_instance_valid(projectile_scene):
 		push_warning("Robot has no projectile scene assigned.")
 		return
+
+	shoot_player.play()
 
 	var projectile := projectile_scene.instantiate()
 
