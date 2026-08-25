@@ -1,0 +1,494 @@
+[gd_scene format=3 uid="uid://hdj1vh4lu55c"]
+
+[ext_resource type="Script" uid="uid://cnrsticqnwusg" path="res://Systems/Upgrade/upgrade_selection.gd" id="1_r8r3w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_popup"]
+bg_color = Color(0.008, 0.018, 0.045, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.48, 0.85, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 26
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 26
+shadow_color = Color(0, 0.15, 0.35, 0.75)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_inner"]
+bg_color = Color(0.012, 0.032, 0.07, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.25, 0.48, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 18
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card_normal"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.015, 0.04, 0.085, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.3, 0.55, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 22
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card_pressed"]
+content_margin_left = 19.0
+content_margin_top = 19.0
+content_margin_right = 19.0
+content_margin_bottom = 19.0
+bg_color = Color(0.02, 0.2, 0.3, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.65, 0.98, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 22
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card_hover"]
+content_margin_left = 19.0
+content_margin_top = 19.0
+content_margin_right = 19.0
+content_margin_bottom = 19.0
+bg_color = Color(0.02, 0.105, 0.18, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1, 0.8, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 22
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0.5, 1, 0.7)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.95, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 22
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 22
+
+[node name="UpgradeSelection" type="Control" unique_id=746410490]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r8r3w")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1316304661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.001, 0.006, 0.018, 0.82)
+
+[node name="BackdropGlow" type="ColorRect" parent="." unique_id=2146522525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.12, 0.22, 0.16)
+
+[node name="PopupPanel" type="Panel" parent="." unique_id=1225062873]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -310.0
+offset_right = 520.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_popup")
+
+[node name="TopAccent" type="ColorRect" parent="PopupPanel" unique_id=556100539]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 16.0
+offset_right = 390.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.05, 0.8, 1, 1)
+
+[node name="TopAccentEnd" type="ColorRect" parent="PopupPanel" unique_id=1605449947]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 16.0
+offset_right = 438.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.1, 0.42, 0.65, 1)
+
+[node name="SystemLabel" type="Label" parent="PopupPanel" unique_id=1706623279]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 30.0
+offset_right = 350.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.05, 0.62, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "COMBAT ENHANCEMENT SYSTEM // ONLINE"
+
+[node name="Title" type="Label" parent="PopupPanel" unique_id=1914110971]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 58.0
+offset_right = 1000.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.45, 0.9, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 34
+text = "SELECT AN UPGRADE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="PopupPanel" unique_id=182838269]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 107.0
+offset_right = 940.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(0.35, 0.6, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+text = "Choose one enhancement to integrate into your combat system."
+horizontal_alignment = 1
+
+[node name="CardBackground" type="Panel" parent="PopupPanel" unique_id=1229637475]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 155.0
+offset_right = 1008.0
+offset_bottom = 548.0
+theme_override_styles/panel = SubResource("StyleBox_inner")
+
+[node name="Cards" type="HBoxContainer" parent="PopupPanel/CardBackground" unique_id=2124726163]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="UpgradeOption1" type="Button" parent="PopupPanel/CardBackground/Cards" unique_id=491165396]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 355)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_card_normal")
+theme_override_styles/pressed = SubResource("StyleBox_card_pressed")
+theme_override_styles/hover = SubResource("StyleBox_card_hover")
+theme_override_styles/focus = SubResource("StyleBox_card_focus")
+
+[node name="CardNumber" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1" unique_id=1490034342]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -55.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.1, 0.55, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "01"
+horizontal_alignment = 2
+
+[node name="Content" type="VBoxContainer" parent="PopupPanel/CardBackground/Cards/UpgradeOption1" unique_id=1752266560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 26.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=914634728]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.5, 1, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 48
+text = "◆"
+horizontal_alignment = 1
+
+[node name="Type" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=1250903935]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.6, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "WEAPON UPGRADE"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=4033794]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "OVERCLOCKED SHOTS"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Divider" type="ColorRect" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=1156043970]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 0.45, 0.75, 0.75)
+
+[node name="Description" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=1072277240]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.55, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+text = "Increase weapon fire rate by 20%."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=1438324997]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ READY TO INSTALL ]"
+horizontal_alignment = 1
+
+[node name="UpgradeOption2" type="Button" parent="PopupPanel/CardBackground/Cards" unique_id=1725731649]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 355)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_card_normal")
+theme_override_styles/pressed = SubResource("StyleBox_card_pressed")
+theme_override_styles/hover = SubResource("StyleBox_card_hover")
+theme_override_styles/focus = SubResource("StyleBox_card_focus")
+
+[node name="CardNumber" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2" unique_id=1910794107]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -55.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.1, 0.55, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "02"
+horizontal_alignment = 2
+
+[node name="Content" type="VBoxContainer" parent="PopupPanel/CardBackground/Cards/UpgradeOption2" unique_id=2145569192]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 26.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=1703805293]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.5, 1, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 48
+text = "⬢"
+horizontal_alignment = 1
+
+[node name="Type" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=647814661]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.6, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "DEFENCE UPGRADE"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=2049869907]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "REINFORCED CORE"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Divider" type="ColorRect" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=1301629700]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 0.45, 0.75, 0.75)
+
+[node name="Description" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=835420896]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.55, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+text = "Increase maximum health by 25."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=1643360831]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ READY TO INSTALL ]"
+horizontal_alignment = 1
+
+[node name="UpgradeOption3" type="Button" parent="PopupPanel/CardBackground/Cards" unique_id=397089814]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 355)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBox_card_normal")
+theme_override_styles/pressed = SubResource("StyleBox_card_pressed")
+theme_override_styles/hover = SubResource("StyleBox_card_hover")
+theme_override_styles/focus = SubResource("StyleBox_card_focus")
+
+[node name="CardNumber" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3" unique_id=358398240]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -55.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.1, 0.55, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "03"
+horizontal_alignment = 2
+
+[node name="Content" type="VBoxContainer" parent="PopupPanel/CardBackground/Cards/UpgradeOption3" unique_id=1292593190]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 26.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=1853186673]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.5, 1, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 48
+text = "✦"
+horizontal_alignment = 1
+
+[node name="Type" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=2128242859]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.6, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "MOBILITY UPGRADE"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=699475851]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "SERVO BOOST"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Divider" type="ColorRect" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=82997680]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 0.45, 0.75, 0.75)
+
+[node name="Description" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=100689539]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.55, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+text = "Increase movement speed by 15%."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=1903358807]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ READY TO INSTALL ]"
+horizontal_alignment = 1
+
+[node name="FooterLine" type="ColorRect" parent="PopupPanel" unique_id=376113069]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 568.0
+offset_right = 770.0
+offset_bottom = 570.0
+mouse_filter = 2
+color = Color(0, 0.32, 0.55, 0.65)
+
+[node name="Footer" type="Label" parent="PopupPanel" unique_id=400570077]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 576.0
+offset_right = 860.0
+offset_bottom = 603.0
+theme_override_colors/font_color = Color(0.2, 0.5, 0.68, 1)
+theme_override_font_sizes/font_size = 13
+text = "SELECT WITH MOUSE OR CONTROLLER  •  CHOICE CANNOT BE UNDONE"
+horizontal_alignment = 1

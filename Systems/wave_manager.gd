@@ -17,6 +17,7 @@ enum EnemyType {
 @export var maximum_waves: int = 10
 @export var starting_enemy_count: int = 3
 @export var additional_enemies_per_wave: int = 1
+@export var upgrade_manager: UpgradeManager
 
 @export var time_between_waves: float = 2.0
 @export var start_automatically: bool = true
@@ -183,6 +184,10 @@ func _complete_current_wave() -> void:
 	if current_wave >= maximum_waves:
 		_finish_all_waves()
 		return
+
+	upgrade_manager.offer_upgrade_selection()
+
+	await upgrade_manager.selection_finished
 
 	await get_tree().create_timer(
 		time_between_waves

@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://cluk1amtkjf3e" path="res://Systems/wave_manager.gd" id="1_0l0dn"]
 [ext_resource type="Shader" uid="uid://dqcsm84740lyo" path="res://Levels/arena_sky.gdshader" id="1_3iomx"]
 [ext_resource type="PackedScene" uid="uid://cgkxtgf0ero5r" path="res://Player/player.tscn" id="1_avk14"]
+[ext_resource type="Script" uid="uid://jvdndnrjwk5" path="res://Systems/Upgrade/upgrade_manager.gd" id="2_m4a28"]
 [ext_resource type="PackedScene" uid="uid://o1dedc0gr8j2" path="res://Robot/robot.tscn" id="2_mnyru"]
+[ext_resource type="PackedScene" uid="uid://hdj1vh4lu55c" path="res://Systems/Upgrade/upgrade_selection.tscn" id="5_jyk0h"]
 
 [sub_resource type="Curve" id="Curve_0l0dn"]
-_data = [Vector2(0.008287296, 0.027972102), 0.0, 0.0, 0, 0, Vector2(0.7270642, 0.37288135), 0.0, 0.0, 0, 0, Vector2(0.99723744, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.008287296, 0.027972102), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0.24043721), 0.0, 0.0, 0, 0, Vector2(0.99723744, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3iomx"]
@@ -71,12 +73,24 @@ emission_energy_multiplier = 5.0
 
 [node name="Arena" type="Node3D" unique_id=756138120]
 
-[node name="WaveManager" type="Node" parent="." unique_id=481378217 node_paths=PackedStringArray("player", "enemy_container", "enemy_spawn_points")]
+[node name="WaveManager" type="Node" parent="." unique_id=481378217 node_paths=PackedStringArray("player", "enemy_container", "enemy_spawn_points", "upgrade_manager")]
 script = ExtResource("1_0l0dn")
 player = NodePath("../Player")
 enemy_container = NodePath("../NavigationRegion3D/EnemyContainer")
-enemy_spawn_points = [NodePath("../SpawnPoints/RobotSpawnNorthWest"), NodePath("../SpawnPoints/RobotSpawnNorth"), NodePath("../SpawnPoints/RobotSpawnNorthEast"), NodePath("../SpawnPoints/RobotSpawnWest"), NodePath("../SpawnPoints/RobotSpawnEast"), NodePath("../SpawnPoints/RobotSpawnSouthWest"), NodePath("../SpawnPoints/RobotSpawnSouthEast")]
+enemy_spawn_points = [NodePath("../SpawnPoints/RobotSpawnNorthWest"), NodePath("../SpawnPoints/RobotSpawnNorthWest3"), NodePath("../SpawnPoints/RobotSpawnNorthWest2"), NodePath("../SpawnPoints/RobotSpawnNorth"), NodePath("../SpawnPoints/RobotSpawnNorth3"), NodePath("../SpawnPoints/RobotSpawnNorth2"), NodePath("../SpawnPoints/RobotSpawnNorthEast"), NodePath("../SpawnPoints/RobotSpawnNorthEast3"), NodePath("../SpawnPoints/RobotSpawnNorthEast2"), NodePath("../SpawnPoints/RobotSpawnWest"), NodePath("../SpawnPoints/RobotSpawnWest3"), NodePath("../SpawnPoints/RobotSpawnWest2"), NodePath("../SpawnPoints/RobotSpawnEast"), NodePath("../SpawnPoints/RobotSpawnEast3"), NodePath("../SpawnPoints/RobotSpawnEast2"), NodePath("../SpawnPoints/RobotSpawnSouthWest"), NodePath("../SpawnPoints/RobotSpawnSouthWest3"), NodePath("../SpawnPoints/RobotSpawnSouthWest2"), NodePath("../SpawnPoints/RobotSpawnSouthEast"), NodePath("../SpawnPoints/RobotSpawnSouthEast2"), NodePath("../SpawnPoints/RobotSpawnSouthEast3")]
 difficulty_curve = SubResource("Curve_0l0dn")
+maximum_waves = 50
+upgrade_manager = NodePath("../UpgradeManager")
+
+[node name="UpgradeManager" type="Node" parent="." unique_id=334396319 node_paths=PackedStringArray("upgrade_selection", "player")]
+script = ExtResource("2_m4a28")
+upgrade_selection = NodePath("../CanvasLayer/UpgradeSelection")
+player = NodePath("../Player")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2127511362]
+layer = 2
+
+[node name="UpgradeSelection" parent="CanvasLayer" unique_id=746410490 instance=ExtResource("5_jyk0h")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=576645814]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -381,23 +395,65 @@ omni_range = 18.0
 [node name="RobotSpawnNorthWest" type="Marker3D" parent="SpawnPoints" unique_id=1418136139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 7.450581e-09, -22)
 
+[node name="RobotSpawnNorthWest3" type="Marker3D" parent="SpawnPoints" unique_id=240918929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 7.450581e-09, -25)
+
+[node name="RobotSpawnNorthWest2" type="Marker3D" parent="SpawnPoints" unique_id=1802359455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 7.450581e-09, -19)
+
 [node name="RobotSpawnNorth" type="Marker3D" parent="SpawnPoints" unique_id=1268259608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -24)
+
+[node name="RobotSpawnNorth3" type="Marker3D" parent="SpawnPoints" unique_id=2106281396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -26)
+
+[node name="RobotSpawnNorth2" type="Marker3D" parent="SpawnPoints" unique_id=578812867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -24)
 
 [node name="RobotSpawnNorthEast" type="Marker3D" parent="SpawnPoints" unique_id=46606113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -22)
 
+[node name="RobotSpawnNorthEast3" type="Marker3D" parent="SpawnPoints" unique_id=1036741911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -22)
+
+[node name="RobotSpawnNorthEast2" type="Marker3D" parent="SpawnPoints" unique_id=1940575689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, -22)
+
 [node name="RobotSpawnWest" type="Marker3D" parent="SpawnPoints" unique_id=2137749750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, 0)
+
+[node name="RobotSpawnWest3" type="Marker3D" parent="SpawnPoints" unique_id=1347146168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, -2)
+
+[node name="RobotSpawnWest2" type="Marker3D" parent="SpawnPoints" unique_id=140541557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, 2)
 
 [node name="RobotSpawnEast" type="Marker3D" parent="SpawnPoints" unique_id=1888410971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3, 0)
 
+[node name="RobotSpawnEast3" type="Marker3D" parent="SpawnPoints" unique_id=2124155450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 3, -3)
+
+[node name="RobotSpawnEast2" type="Marker3D" parent="SpawnPoints" unique_id=2123674025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3, 0)
+
 [node name="RobotSpawnSouthWest" type="Marker3D" parent="SpawnPoints" unique_id=1545347568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 22)
 
+[node name="RobotSpawnSouthWest3" type="Marker3D" parent="SpawnPoints" unique_id=1731797919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 22)
+
+[node name="RobotSpawnSouthWest2" type="Marker3D" parent="SpawnPoints" unique_id=1062298697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0, 22)
+
 [node name="RobotSpawnSouthEast" type="Marker3D" parent="SpawnPoints" unique_id=932639207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 22)
+
+[node name="RobotSpawnSouthEast2" type="Marker3D" parent="SpawnPoints" unique_id=599859184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 24)
+
+[node name="RobotSpawnSouthEast3" type="Marker3D" parent="SpawnPoints" unique_id=1067839448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
 
 [node name="Player" parent="." unique_id=145469176 instance=ExtResource("1_avk14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
