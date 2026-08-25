@@ -4,6 +4,8 @@ extends Control
 
 signal upgrade_selected(upgrade: Dictionary)
 
+@export_category("Input")
+var selection_input_delay: float = 1.0
 
 @onready var popup_panel: Panel = %PopupPanel
 
@@ -16,7 +18,7 @@ signal upgrade_selected(upgrade: Dictionary)
 var current_upgrades: Array[Dictionary] = []
 var previously_paused: bool = false
 var selection_locked: bool = false
-
+var popup_generation: int = 0
 
 func _ready() -> void:
 	for index in option_buttons.size():
@@ -40,10 +42,17 @@ func show_upgrades(upgrades: Array) -> void:
 	if current_upgrades.is_empty():
 		return
 
-	selection_locked = false
+	popup_generation += 1
+	var current_generation := popup_generation
+
+	selection_locked = true
 	previously_paused = get_tree().paused
 
 	_update_cards()
+
+	for button in option_buttons:
+		button.disabled = true
+		button.release_focus()
 
 	show()
 	get_tree().paused = true
@@ -52,6 +61,9 @@ func show_upgrades(upgrades: Array) -> void:
 	popup_panel.scale = Vector2(0.92, 0.92)
 
 	await get_tree().process_frame
+
+	if current_generation != popup_generation:
+		return
 
 	popup_panel.pivot_offset = (
 		popup_panel.size * 0.5
@@ -78,8 +90,46 @@ func show_upgrades(upgrades: Array) -> void:
 		Tween.EASE_OUT
 	)
 
-	option_buttons[0].grab_focus()
+	await get_tree().create_timer(
+		selection_input_delay,
+		true
+	).timeout
 
+	if current_generation != popup_generation:
+		return
+
+	if not visible:
+		return
+
+	await _wait_for_selection_input_release(
+		current_generation
+	)
+
+	if current_generation != popup_generation:
+		return
+
+	selection_locked = false
+
+	for button in option_buttons:
+		if button.visible:
+			button.disabled = false
+
+	for button in option_buttons:
+		if button.visible:
+			button.grab_focus()
+			break
+
+func _wait_for_selection_input_release(generation: int) -> void:
+	while (
+		Input.is_action_pressed("ui_accept")
+		or Input.is_mouse_button_pressed(
+			MOUSE_BUTTON_LEFT
+		)
+	):
+		if generation != popup_generation:
+			return
+
+		await get_tree().process_frame
 
 func _update_cards() -> void:
 	for index in option_buttons.size():
@@ -166,6 +216,8 @@ func _on_option_selected(index: int) -> void:
 
 
 func _close_popup() -> void:
+	popup_generation += 1
+
 	var tween := create_tween()
 	tween.set_parallel(true)
 
