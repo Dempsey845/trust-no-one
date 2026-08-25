@@ -26,6 +26,20 @@ extends CharacterBody3D
 @export var tracer_scene: PackedScene
 @export var hit_scene: PackedScene
 
+@export_category("Recoil")
+@export var recoil_x_rot: float = -5.0
+@export var recoil_z_pos: float = 0.05
+@export var recoil_x_rot_ads: float = -2.0
+@export var recoil_z_pos_ads: float = 0.02
+
+@export_range(0.05, 0.5) var recoil_kick_fraction: float = 0.2
+@export var arm_rig: Node3D
+
+@export_category("ADS")
+@export var normal_fov: float = 75.0
+@export var ads_fov: float = 60.0
+@export var ads_fov_transition_duration: float = 0.2
+
 @export_category("Arm Sway")
 @export var sway_rotation_amount: float = 1.5
 @export var sway_roll_amount: float = 0.75
@@ -72,11 +86,26 @@ var bob_weight: float = 0.0
 
 var is_aiming: bool = false
 
+var arm_rig_start_position: Vector3
+var arm_rig_start_rotation: Vector3
+
+var recoil_tween: Tween
+var recoil_weight: float = 0.0
+var active_recoil_rotation: float = 0.0
+var active_recoil_position: float = 0.0
+
+var fov_tween: Tween
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	arms_start_position = arms.position
 	arms_start_rotation = arms.rotation
+
+	arm_rig_start_position = arm_rig.position
+	arm_rig_start_rotation = arm_rig.rotation
+
+	camera.fov = normal_fov
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -229,12 +258,86 @@ func _handle_shooting(delta: float) -> void:
 	shot_cooldown = 1.0 / shots_per_second
 	_fire_shot()
 
+func _play_recoil() -> void:
+	if not is_instance_valid(arm_rig):
+		return
+
+	if is_instance_valid(recoil_tween):
+		recoil_tween.kill()
+
+	if is_aiming:
+		active_recoil_rotation = recoil_x_rot_ads
+		active_recoil_position = recoil_z_pos_ads
+	else:
+		active_recoil_rotation = recoil_x_rot
+		active_recoil_position = recoil_z_pos
+
+	var recoil_duration := 1.0 / maxf(
+		shots_per_second,
+		0.01
+	)
+
+	var kick_duration := (
+		recoil_duration
+		* recoil_kick_fraction
+	)
+
+	var return_duration := (
+		recoil_duration
+		- kick_duration
+	)
+
+	recoil_tween = create_tween()
+
+	recoil_tween.tween_method(
+		_set_recoil_weight,
+		recoil_weight,
+		1.0,
+		kick_duration
+	).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(
+		Tween.EASE_OUT
+	)
+
+	recoil_tween.tween_method(
+		_set_recoil_weight,
+		1.0,
+		0.0,
+		return_duration
+	).set_trans(
+		Tween.TRANS_QUAD
+	).set_ease(
+		Tween.EASE_OUT
+	)
+
+
+func _set_recoil_weight(weight: float) -> void:
+	recoil_weight = weight
+
+	arm_rig.position = (
+		arm_rig_start_position
+		+ Vector3(
+			0.0,
+			0.0,
+			active_recoil_position * recoil_weight
+		)
+	)
+
+	arm_rig.rotation = (
+		arm_rig_start_rotation
+		+ Vector3(
+			deg_to_rad(
+				active_recoil_rotation
+				* recoil_weight
+			),
+			0.0,
+			0.0
+		)
+	)
 
 func _fire_shot() -> void:
-	if is_aiming:
-		arm_animation_player.play("recoil_ads")
-	else:
-		arm_animation_player.play("recoil")
+	_play_recoil()
 
 	var trace_end := shoot_ray_cast.to_global(
 		shoot_ray_cast.target_position
@@ -296,7 +399,9 @@ func _start_ads() -> void:
 	if ads_animation_player.current_animation == "":
 		previous_position = 0.0
 	else:
-		previous_position = ads_animation_player.current_animation_position
+		previous_position = (
+			ads_animation_player.current_animation_position
+		)
 
 	var was_playing_ads := (
 		ads_animation_player.current_animation == "ads"
@@ -309,6 +414,10 @@ func _start_ads() -> void:
 			previous_position,
 			true
 		)
+
+	_tween_camera_fov(
+		ads_fov
+	)
 
 
 func _stop_ads() -> void:
@@ -332,6 +441,47 @@ func _stop_ads() -> void:
 			previous_position,
 			true
 		)
+
+	_tween_camera_fov(
+		normal_fov
+	)
+
+func _tween_camera_fov(target_fov: float) -> void:
+	if is_instance_valid(fov_tween):
+		fov_tween.kill()
+
+	var full_fov_difference := absf(
+		normal_fov - ads_fov
+	)
+
+	var remaining_difference := absf(
+		camera.fov - target_fov
+	)
+
+	var duration := ads_fov_transition_duration
+
+	if full_fov_difference > 0.001:
+		duration *= (
+			remaining_difference
+			/ full_fov_difference
+		)
+
+	if duration <= 0.0:
+		camera.fov = target_fov
+		return
+
+	fov_tween = create_tween()
+
+	fov_tween.tween_property(
+		camera,
+		"fov",
+		target_fov,
+		duration
+	).set_trans(
+		Tween.TRANS_SINE
+	).set_ease(
+		Tween.EASE_IN_OUT
+	)
 
 func _apply_arm_sway_input(
 	yaw_amount: float,

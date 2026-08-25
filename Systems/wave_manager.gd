@@ -187,13 +187,13 @@ func _complete_current_wave() -> void:
 		_finish_all_waves()
 		return
 
-	upgrade_manager.offer_upgrade_selection()
-
-	await upgrade_manager.selection_finished
-
 	await get_tree().create_timer(
 		time_between_waves
 	).timeout
+
+	upgrade_manager.offer_upgrade_selection()
+
+	await upgrade_manager.selection_finished
 
 	start_next_wave()
 
