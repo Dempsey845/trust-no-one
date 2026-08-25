@@ -5,6 +5,8 @@ signal wave_started(wave_number: int, enemy_count: int)
 signal wave_completed(wave_number: int)
 signal all_waves_completed
 
+signal enemy_count_changed(remaining_enemies: int,total_enemies: int)
+
 enum EnemyType {
 	ROBOT
 }
@@ -42,7 +44,7 @@ var current_wave: int = 0
 var living_enemy_count: int = 0
 var wave_in_progress: bool = false
 var waves_finished: bool = false
-
+var current_wave_enemy_total: int = 0
 
 func _ready() -> void:
 	if not start_automatically:
@@ -68,9 +70,19 @@ func start_next_wave() -> void:
 	wave_in_progress = true
 
 	var enemy_count := _get_enemy_count_for_wave(current_wave)
+
+	current_wave_enemy_total = enemy_count
 	living_enemy_count = enemy_count
 
-	wave_started.emit(current_wave, enemy_count)
+	wave_started.emit(
+		current_wave,
+		enemy_count
+	)
+
+	enemy_count_changed.emit(
+		living_enemy_count,
+		current_wave_enemy_total
+	)
 
 	for enemy_index in enemy_count:
 		_spawn_enemy(
@@ -160,6 +172,11 @@ func _on_enemy_removed() -> void:
 		0
 	)
 
+	enemy_count_changed.emit(
+		living_enemy_count,
+		current_wave_enemy_total
+	)
+
 	if living_enemy_count > 0:
 		return
 
@@ -170,6 +187,11 @@ func _register_failed_spawn() -> void:
 	living_enemy_count = maxi(
 		living_enemy_count - 1,
 		0
+	)
+
+	enemy_count_changed.emit(
+		living_enemy_count,
+		current_wave_enemy_total
 	)
 
 	if living_enemy_count == 0:

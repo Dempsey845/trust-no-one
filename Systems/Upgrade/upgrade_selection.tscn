@@ -29,10 +29,10 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_card_normal"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
 bg_color = Color(0.015, 0.04, 0.085, 0.98)
 border_width_left = 2
 border_width_top = 2
@@ -45,10 +45,10 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 22
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_card_pressed"]
-content_margin_left = 19.0
-content_margin_top = 19.0
-content_margin_right = 19.0
-content_margin_bottom = 19.0
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
 bg_color = Color(0.02, 0.2, 0.3, 1)
 border_width_left = 3
 border_width_top = 3
@@ -61,10 +61,10 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 22
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_card_hover"]
-content_margin_left = 19.0
-content_margin_top = 19.0
-content_margin_right = 19.0
-content_margin_bottom = 19.0
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
 bg_color = Color(0.02, 0.105, 0.18, 1)
 border_width_left = 3
 border_width_top = 3
@@ -127,73 +127,73 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -520.0
-offset_top = -310.0
-offset_right = 520.0
-offset_bottom = 310.0
+offset_left = -450.0
+offset_top = -260.0
+offset_right = 450.0
+offset_bottom = 260.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_popup")
 
 [node name="TopAccent" type="ColorRect" parent="PopupPanel" unique_id=556100539]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 16.0
-offset_right = 390.0
-offset_bottom = 20.0
+offset_left = 36.0
+offset_top = 14.0
+offset_right = 326.0
+offset_bottom = 18.0
 mouse_filter = 2
 color = Color(0.05, 0.8, 1, 1)
 
 [node name="TopAccentEnd" type="ColorRect" parent="PopupPanel" unique_id=1605449947]
 layout_mode = 0
-offset_left = 394.0
-offset_top = 16.0
-offset_right = 438.0
-offset_bottom = 20.0
+offset_left = 330.0
+offset_top = 14.0
+offset_right = 368.0
+offset_bottom = 18.0
 mouse_filter = 2
 color = Color(0.1, 0.42, 0.65, 1)
 
 [node name="SystemLabel" type="Label" parent="PopupPanel" unique_id=1706623279]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 30.0
+offset_left = 36.0
+offset_top = 26.0
 offset_right = 350.0
-offset_bottom = 54.0
+offset_bottom = 48.0
 theme_override_colors/font_color = Color(0.05, 0.62, 0.9, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "COMBAT ENHANCEMENT SYSTEM // ONLINE"
 
 [node name="Title" type="Label" parent="PopupPanel" unique_id=1914110971]
 layout_mode = 0
-offset_left = 40.0
-offset_top = 58.0
-offset_right = 1000.0
-offset_bottom = 108.0
+offset_left = 36.0
+offset_top = 49.0
+offset_right = 864.0
+offset_bottom = 91.0
 theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0.45, 0.9, 0.9)
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 29
 text = "SELECT AN UPGRADE"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="PopupPanel" unique_id=182838269]
 layout_mode = 0
-offset_left = 100.0
-offset_top = 107.0
-offset_right = 940.0
-offset_bottom = 137.0
+offset_left = 80.0
+offset_top = 91.0
+offset_right = 820.0
+offset_bottom = 118.0
 theme_override_colors/font_color = Color(0.35, 0.6, 0.75, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 14
 text = "Choose one enhancement to integrate into your combat system."
 horizontal_alignment = 1
 
 [node name="CardBackground" type="Panel" parent="PopupPanel" unique_id=1229637475]
 layout_mode = 0
-offset_left = 32.0
-offset_top = 155.0
-offset_right = 1008.0
-offset_bottom = 548.0
+offset_left = 28.0
+offset_top = 132.0
+offset_right = 872.0
+offset_bottom = 453.0
 theme_override_styles/panel = SubResource("StyleBox_inner")
 
 [node name="Cards" type="HBoxContainer" parent="PopupPanel/CardBackground" unique_id=2124726163]
@@ -201,17 +201,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 18.0
-offset_right = -18.0
-offset_bottom = -18.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 16
 
 [node name="UpgradeOption1" type="Button" parent="PopupPanel/CardBackground/Cards" unique_id=491165396]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 355)
+custom_minimum_size = Vector2(0, 293)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -240,14 +240,14 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 22.0
-offset_top = 26.0
-offset_right = -22.0
-offset_bottom = -22.0
+offset_left = 17.0
+offset_top = 20.0
+offset_right = -17.0
+offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 9
 
 [node name="Icon" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=914634728]
 layout_mode = 2
@@ -255,7 +255,7 @@ theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0.5, 1, 0.9)
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 38
 text = "◆"
 horizontal_alignment = 1
 
@@ -269,7 +269,7 @@ horizontal_alignment = 1
 [node name="Title" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=4033794]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.96, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 19
 text = "OVERCLOCKED SHOTS"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -284,7 +284,7 @@ color = Color(0, 0.45, 0.75, 0.75)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.55, 0.7, 0.8, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 13
 text = "Increase weapon fire rate by 20%."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -293,13 +293,13 @@ autowrap_mode = 2
 [node name="Status" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption1/Content" unique_id=1438324997]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.1, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "[ READY TO INSTALL ]"
 horizontal_alignment = 1
 
 [node name="UpgradeOption2" type="Button" parent="PopupPanel/CardBackground/Cards" unique_id=1725731649]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 355)
+custom_minimum_size = Vector2(0, 293)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -328,14 +328,14 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 22.0
-offset_top = 26.0
-offset_right = -22.0
-offset_bottom = -22.0
+offset_left = 17.0
+offset_top = 20.0
+offset_right = -17.0
+offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 9
 
 [node name="Icon" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=1703805293]
 layout_mode = 2
@@ -343,7 +343,7 @@ theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0.5, 1, 0.9)
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 38
 text = "⬢"
 horizontal_alignment = 1
 
@@ -357,7 +357,7 @@ horizontal_alignment = 1
 [node name="Title" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=2049869907]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.96, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 19
 text = "REINFORCED CORE"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -372,7 +372,7 @@ color = Color(0, 0.45, 0.75, 0.75)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.55, 0.7, 0.8, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 13
 text = "Increase maximum health by 25."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -381,13 +381,13 @@ autowrap_mode = 2
 [node name="Status" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption2/Content" unique_id=1643360831]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.1, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "[ READY TO INSTALL ]"
 horizontal_alignment = 1
 
 [node name="UpgradeOption3" type="Button" parent="PopupPanel/CardBackground/Cards" unique_id=397089814]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 355)
+custom_minimum_size = Vector2(0, 293)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -416,14 +416,14 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 22.0
-offset_top = 26.0
-offset_right = -22.0
-offset_bottom = -22.0
+offset_left = 17.0
+offset_top = 20.0
+offset_right = -17.0
+offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 9
 
 [node name="Icon" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=1853186673]
 layout_mode = 2
@@ -431,7 +431,7 @@ theme_override_colors/font_color = Color(0.2, 0.9, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0.5, 1, 0.9)
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 38
 text = "✦"
 horizontal_alignment = 1
 
@@ -445,7 +445,7 @@ horizontal_alignment = 1
 [node name="Title" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=699475851]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.96, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 19
 text = "SERVO BOOST"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -460,7 +460,7 @@ color = Color(0, 0.45, 0.75, 0.75)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.55, 0.7, 0.8, 1)
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 13
 text = "Increase movement speed by 15%."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -469,26 +469,26 @@ autowrap_mode = 2
 [node name="Status" type="Label" parent="PopupPanel/CardBackground/Cards/UpgradeOption3/Content" unique_id=1903358807]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.1, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "[ READY TO INSTALL ]"
 horizontal_alignment = 1
 
 [node name="FooterLine" type="ColorRect" parent="PopupPanel" unique_id=376113069]
 layout_mode = 0
-offset_left = 270.0
-offset_top = 568.0
-offset_right = 770.0
-offset_bottom = 570.0
+offset_left = 230.0
+offset_top = 474.0
+offset_right = 670.0
+offset_bottom = 476.0
 mouse_filter = 2
 color = Color(0, 0.32, 0.55, 0.65)
 
 [node name="Footer" type="Label" parent="PopupPanel" unique_id=400570077]
 layout_mode = 0
-offset_left = 180.0
-offset_top = 576.0
-offset_right = 860.0
-offset_bottom = 603.0
+offset_left = 130.0
+offset_top = 483.0
+offset_right = 770.0
+offset_bottom = 507.0
 theme_override_colors/font_color = Color(0.2, 0.5, 0.68, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "SELECT WITH MOUSE OR CONTROLLER  •  CHOICE CANNOT BE UNDONE"
 horizontal_alignment = 1

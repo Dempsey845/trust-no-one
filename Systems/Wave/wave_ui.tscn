@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://tfbrab0h0ntf"]
+
+[ext_resource type="Script" uid="uid://byy1grkbnpplq" path="res://Systems/Wave/wave_ui.gd" id="1_jv613"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.008, 0.02, 0.05, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.48, 0.82, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 18
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0.18, 0.4, 0.65)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_badge"]
+bg_color = Color(0.015, 0.11, 0.19, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.75, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_background"]
+bg_color = Color(0.004, 0.012, 0.03, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.22, 0.42, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 7
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar_fill"]
+bg_color = Color(0, 0.5, 0.9, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.9, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 7
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 7
+
+[node name="WaveUI" type="Control" unique_id=1314757104]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_jv613")
+
+[node name="WavePanel" type="Panel" parent="." unique_id=1456194400]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -426.0
+offset_top = 15.0
+offset_right = -16.0
+offset_bottom = 98.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="TopAccent" type="ColorRect" parent="WavePanel" unique_id=1263153868]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 7.0
+offset_right = 340.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.05, 0.75, 1, 1)
+
+[node name="AccentEnd" type="ColorRect" parent="WavePanel" unique_id=1038550141]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 7.0
+offset_right = 382.0
+offset_bottom = 10.0
+mouse_filter = 2
+color = Color(0.05, 0.3, 0.52, 1)
+
+[node name="WaveBadge" type="Panel" parent="WavePanel" unique_id=266271930]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 14.0
+offset_right = 88.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBox_badge")
+
+[node name="WaveLabel" type="Label" parent="WavePanel/WaveBadge" unique_id=1829985289]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 29.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.15, 0.65, 0.9, 1)
+theme_override_font_sizes/font_size = 11
+text = "WAVE"
+horizontal_alignment = 1
+
+[node name="WaveNumber" type="Label" parent="WavePanel/WaveBadge" unique_id=802211914]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.55, 0.97, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.5, 1, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="WavePanel" unique_id=1989076895]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 109.0
+offset_top = 18.0
+offset_right = 303.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.12, 0.72, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "HOSTILES DETECTED"
+
+[node name="EnemyCount" type="Label" parent="WavePanel" unique_id=1958107505]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 297.0
+offset_top = 14.0
+offset_right = 401.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.65, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "3 / 3"
+horizontal_alignment = 2
+
+[node name="EnemyBar" type="ProgressBar" parent="WavePanel" unique_id=299188835]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 109.0
+offset_top = 40.0
+offset_right = 382.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBox_bar_background")
+theme_override_styles/fill = SubResource("StyleBox_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="EnemyText" type="Label" parent="WavePanel" unique_id=1590266005]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 62.0
+offset_right = 382.0
+offset_bottom = 81.0
+theme_override_colors/font_color = Color(0.2, 0.48, 0.65, 1)
+theme_override_font_sizes/font_size = 11
+text = "REMAINING HOSTILE UNITS"
+horizontal_alignment = 1
+
+[node name="LeftDecoration" type="ColorRect" parent="WavePanel" unique_id=1108768321]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 20.0
+offset_right = 10.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0, 0.55, 0.9, 0.85)
+
+[node name="RightDecoration" type="ColorRect" parent="WavePanel" unique_id=1352084926]
+layout_mode = 0
+offset_left = 391.0
+offset_top = 41.0
+offset_right = 394.0
+offset_bottom = 71.0
+mouse_filter = 2
+color = Color(0, 0.55, 0.9, 0.85)

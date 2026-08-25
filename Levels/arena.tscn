@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cgkxtgf0ero5r" path="res://Player/player.tscn" id="1_avk14"]
 [ext_resource type="Script" uid="uid://jvdndnrjwk5" path="res://Systems/Upgrade/upgrade_manager.gd" id="2_m4a28"]
 [ext_resource type="PackedScene" uid="uid://o1dedc0gr8j2" path="res://Robot/robot.tscn" id="2_mnyru"]
+[ext_resource type="PackedScene" uid="uid://juit1yw23pjn" path="res://Systems/Wave/wave_ui.tscn" id="3_v81dn"]
 [ext_resource type="PackedScene" uid="uid://hdj1vh4lu55c" path="res://Systems/Upgrade/upgrade_selection.tscn" id="5_jyk0h"]
 
 [sub_resource type="Curve" id="Curve_0l0dn"]
@@ -90,7 +91,11 @@ player = NodePath("../Player")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2127511362]
 layer = 2
 
+[node name="WaveUI" parent="CanvasLayer" unique_id=1314757104 node_paths=PackedStringArray("wave_manager") instance=ExtResource("3_v81dn")]
+wave_manager = NodePath("../../WaveManager")
+
 [node name="UpgradeSelection" parent="CanvasLayer" unique_id=746410490 instance=ExtResource("5_jyk0h")]
+visible = false
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=576645814]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
