@@ -50,6 +50,8 @@ func _ready() -> void:
 
 	call_deferred("start_next_wave")
 
+	enemy_spawn_points.shuffle()
+
 
 func start_next_wave() -> void:
 	if wave_in_progress or waves_finished:
@@ -143,7 +145,7 @@ func _spawn_enemy(
 	enemy_container.add_child(enemy)
 
 	var spawn_point := enemy_spawn_points[
-		enemy_index % enemy_spawn_points.size()
+		enemy_index
 	]
 
 	enemy.global_transform = spawn_point.global_transform
@@ -208,9 +210,17 @@ func _finish_all_waves() -> void:
 func _get_enemy_count_for_wave(
 	wave_number: int
 ) -> int:
-	return (
+	var requested_enemy_count := (
 		starting_enemy_count
-		+ ((wave_number - 1) * additional_enemies_per_wave)
+		+ (
+			(wave_number - 1)
+			* additional_enemies_per_wave
+		)
+	)
+
+	return mini(
+		requested_enemy_count,
+		enemy_spawn_points.size()
 	)
 
 
