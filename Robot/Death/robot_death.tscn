@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://ssm4j7vs4oo6"]
+
+[ext_resource type="PackedScene" uid="uid://s1hm1ek2nvr5" path="res://Robot/Robot.glb" id="1_1l6dk"]
+[ext_resource type="Shader" uid="uid://c2fbex4nn2qv3" path="res://Robot/Death/dissolve.gdshader" id="2_2dx44"]
+[ext_resource type="Texture2D" uid="uid://x2fjikotv7is" path="res://Robot/Faces/death_face.png" id="2_6tl3h"]
+[ext_resource type="Script" uid="uid://cgv51lgphi5en" path="res://Robot/Death/robot_death.gd" id="2_drdyx"]
+[ext_resource type="PackedScene" uid="uid://c3k2wf3q1n8uu" path="res://Robot/Death/smoke_particles.tscn" id="3_c1nva"]
+[ext_resource type="Texture2D" uid="uid://8uotxthq40n3" path="res://Robot/Robot_Robot_Atlas.png" id="3_drdyx"]
+[ext_resource type="Animation" uid="uid://c55ks3top1g3r" path="res://Robot/Death/death.anim" id="3_visc1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2jhk8"]
+render_priority = 0
+shader = ExtResource("2_2dx44")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("3_drdyx")
+shader_parameter/roughness = 0.8
+shader_parameter/metallic = 0.0
+shader_parameter/noise_scale = 5.0
+shader_parameter/noise_detail = 0.5
+shader_parameter/edge_width = 0.08
+shader_parameter/edge_color = Color(0, 0.65, 1, 1)
+shader_parameter/edge_emission_strength = 6.0
+
+[sub_resource type="Skin" id="Skin_qdcxh"]
+resource_name = "Skin"
+bind_count = 11
+bind/0/name = &"body"
+bind/0/bone = -1
+bind/0/pose = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6529126, 0)
+bind/1/name = &"neck"
+bind/1/bone = -1
+bind/1/pose = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1737195, 0)
+bind/2/name = &"face"
+bind/2/bone = -1
+bind/2/pose = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2528868, 0)
+bind/3/name = &"shoulder.l"
+bind/3/bone = -1
+bind/3/pose = Transform3D(0, -1, 7.54979e-08, 1, 0, 0, 0, 7.54979e-08, 1, 1.0173658, -0.3517962, -5.5801472e-08)
+bind/4/name = &"shoulder.r"
+bind/4/bone = -1
+bind/4/pose = Transform3D(0, 1, -7.54979e-08, -1, 0, 0, 0, 7.54979e-08, 1, -1.0173658, -0.3722712, -5.5801472e-08)
+bind/5/name = &"upper_leg.l"
+bind/5/bone = -1
+bind/5/pose = Transform3D(-1, -4.4668045e-13, 1.1046701e-06, -5.1619624e-14, -1, -4.51085e-07, 1.1046701e-06, -4.0435643e-07, 1, 0.23887385, 0.6397267, -9.00212e-08)
+bind/6/name = &"leg.l"
+bind/6/bone = -1
+bind/6/pose = Transform3D(-1, -2.7105054e-20, 1.3430887e-06, -5.1619624e-14, -1, -4.672856e-08, 1.3430887e-06, 3.6404492e-26, 1, 0.23887385, 0.47428128, -3.3875185e-07)
+bind/7/name = &"foot.l"
+bind/7/bone = -1
+bind/7/pose = Transform3D(-1, 4.889446e-32, 1.3430887e-06, -5.161965e-14, -1, -4.672856e-08, 1.3430887e-06, -6.56696e-38, 1, 0.23887385, 0.2079802, -3.3875185e-07)
+bind/8/name = &"upper_leg.r"
+bind/8/bone = -1
+bind/8/pose = Transform3D(-1, 4.4668045e-13, -1.1046701e-06, 5.1619624e-14, -1, -4.51085e-07, -1.1046701e-06, -4.0435643e-07, 1, -0.23887385, 0.6397267, -9.00212e-08)
+bind/9/name = &"leg.r"
+bind/9/bone = -1
+bind/9/pose = Transform3D(-1, 2.7105054e-20, -1.3430887e-06, 5.1619624e-14, -1, -4.672856e-08, -1.3430887e-06, 3.6404492e-26, 1, -0.23887385, 0.47428128, -3.3875185e-07)
+bind/10/name = &"foot.r"
+bind/10/bone = -1
+bind/10/pose = Transform3D(-1, -4.889446e-32, -1.3430887e-06, 5.161965e-14, -1, -4.672856e-08, -1.3430887e-06, -6.56696e-38, 1, -0.23887385, 0.2079802, -3.3875185e-07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1nva"]
+resource_local_to_scene = true
+transparency = 1
+albedo_texture = ExtResource("2_6tl3h")
+emission_enabled = true
+emission = Color(1, 0.3870593, 0.70231247, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_visc1"]
+material = SubResource("StandardMaterial3D_c1nva")
+
+[sub_resource type="Animation" id="Animation_qrxmy"]
+resource_name = "ShootIdle"
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:body")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.6529126, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:body")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = true
+tracks/2/enabled = true
+tracks/2/path = NodePath("Armature/Skeleton3D:face")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/3/type = "position_3d"
+tracks/3/imported = true
+tracks/3/enabled = true
+tracks/3/path = NodePath("Armature/Skeleton3D:shoulder.l")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.3517962, 0.36445314, -2.1007509e-08)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = true
+tracks/4/enabled = true
+tracks/4/path = NodePath("Armature/Skeleton3D:shoulder.l")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, -2.6692542e-08, -2.6692542e-08, -0.70710677, 0.70710677)
+tracks/5/type = "position_3d"
+tracks/5/imported = true
+tracks/5/enabled = true
+tracks/5/path = NodePath("Armature/Skeleton3D:shoulder.r")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, -0.3722712, 0.36445314, -2.1007509e-08)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = true
+tracks/6/enabled = true
+tracks/6/path = NodePath("Armature/Skeleton3D:shoulder.r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, -2.6692542e-08, 2.6692542e-08, 0.70710677, 0.70710677)
+tracks/7/type = "position_3d"
+tracks/7/imported = true
+tracks/7/enabled = true
+tracks/7/path = NodePath("Armature/Skeleton3D:upper_leg.l")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.23887385, 0.6397267, 8.482199e-08)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = true
+tracks/8/enabled = true
+tracks/8/path = NodePath("Armature/Skeleton3D:upper_leg.l")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 5.5233505e-07, -2.1386035e-07, 1, -1.11670134e-13)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = true
+tracks/9/enabled = true
+tracks/9/path = NodePath("Armature/Skeleton3D:leg.l")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 2.0217821e-07, -1.1920929e-07, -2.4744174e-13, 1)
+tracks/10/type = "rotation_3d"
+tracks/10/imported = true
+tracks/10/enabled = true
+tracks/10/path = NodePath("Armature/Skeleton3D:foot.l")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 1.7332733e-20, 3.1664503e-28, -1.3552527e-20, 1)
+tracks/11/type = "position_3d"
+tracks/11/imported = true
+tracks/11/enabled = true
+tracks/11/path = NodePath("Armature/Skeleton3D:upper_leg.r")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, -0.23887385, 0.6397267, 8.482199e-08)
+tracks/12/type = "rotation_3d"
+tracks/12/imported = true
+tracks/12/enabled = true
+tracks/12/path = NodePath("Armature/Skeleton3D:upper_leg.r")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, -5.5233505e-07, -2.1386035e-07, 1, 1.11670134e-13)
+tracks/13/type = "rotation_3d"
+tracks/13/imported = true
+tracks/13/enabled = true
+tracks/13/path = NodePath("Armature/Skeleton3D:leg.r")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, 2.0217821e-07, 1.1920929e-07, 2.4744174e-13, 1)
+tracks/14/type = "rotation_3d"
+tracks/14/imported = true
+tracks/14/enabled = true
+tracks/14/path = NodePath("Armature/Skeleton3D:foot.r")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 1.7332733e-20, -3.1664503e-28, 1.3552527e-20, 1)
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("SmokeParticles:emitting")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_htncl"]
+_data = {
+&"RESET": SubResource("Animation_qrxmy"),
+&"death": ExtResource("3_visc1")
+}
+
+[node name="RobotDeath" unique_id=1028998241 node_paths=PackedStringArray("base_mesh") instance=ExtResource("1_1l6dk")]
+script = ExtResource("2_drdyx")
+base_mesh = NodePath("Armature/Skeleton3D/Base")
+
+[node name="Armature" parent="." index="0" unique_id=2070122297]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Base" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(312981058) index="0" unique_id=1135433359]
+material_override = SubResource("ShaderMaterial_2jhk8")
+skin = SubResource("Skin_qdcxh")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(312981058) index="1" unique_id=224987711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2528868, 0)
+bone_name = "face"
+bone_idx = 2
+
+[node name="FaceMesh" type="MeshInstance3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="0" unique_id=577088404]
+unique_name_in_owner = true
+transform = Transform3D(0.384, 0, 3.5527137e-15, 0, 0.384, 0, -3.5527137e-15, 0, 0.384, 0, 0.38781774, 0.319)
+mesh = SubResource("QuadMesh_visc1")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1201910036]
+libraries/ = SubResource("AnimationLibrary_htncl")
+autoplay = &"death"
+
+[node name="SmokeParticles" parent="." index="2" unique_id=1550504511 instance=ExtResource("3_c1nva")]

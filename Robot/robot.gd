@@ -88,6 +88,8 @@ var search_cooldown: float = 0.0
 var corruption_timer: float = 0.0
 var is_corrupted_companion: bool = false
 
+var death_scene: PackedScene = preload("uid://ssm4j7vs4oo6")
+
 
 func _ready() -> void:
 	current_health = maximum_health
@@ -447,6 +449,10 @@ func _cleanse() -> void:
 func _defeat() -> void:
 	_change_state(State.STUNNED)
 	remove_from_group("hostile_robots")
+	var death: Node3D = death_scene.instantiate()
+	get_tree().current_scene.add_child(death)
+	death.global_position = global_position
+	death.global_rotation = global_rotation
 	defeated.emit()
 	queue_free()
 
