@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bqw81t12rxm7d"]
+
+[ext_resource type="Shader" uid="uid://tys4ur2k8i87" path="res://Robot/Corruption/corrupted_sparks.gdshader" id="1_0dxgv"]
+[ext_resource type="Script" uid="uid://p75ecf527lmo" path="res://Player/surge_particles.gd" id="1_238gs"]
+
+[sub_resource type="Curve" id="Curve_238gs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.013020836, 0.039215684), 0.0, 0.0, 0, 0, Vector2(0.20572914, 1), 0.0, 0.0, 0, 0, Vector2(0.7421875, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_ds53j"]
+curve = SubResource("Curve_238gs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_swalv"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, -1.5, 0)
+radial_accel_min = 1.0
+radial_accel_max = 3.0
+damping_min = 5.0
+damping_max = 8.0
+scale_min = 0.32999998
+scale_max = 0.55
+scale_curve = SubResource("CurveTexture_ds53j")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ylic"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+billboard_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_leaha"]
+render_priority = 1
+next_pass = SubResource("StandardMaterial3D_3ylic")
+shader = ExtResource("1_0dxgv")
+shader_parameter/core_color = Color(0, 0.8434008, 0.9600968, 1)
+shader_parameter/glow_color = Color(0.37436327, 0.51799935, 0.86823654, 1)
+shader_parameter/mesh_height = 1.4
+shader_parameter/zigzag_strength = 0.22
+shader_parameter/zigzag_segments = 6.0
+shader_parameter/zigzag_speed = 24.0
+shader_parameter/emission_strength = 18.0
+shader_parameter/flicker_speed = 38.0
+shader_parameter/pulse_strength = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sq560"]
+material = SubResource("ShaderMaterial_leaha")
+top_radius = 0.018
+bottom_radius = 0.035
+height = 1.4
+radial_segments = 5
+rings = 12
+
+[node name="SurgeParticles" type="Node3D" unique_id=87702212]
+script = ExtResource("1_238gs")
+
+[node name="Electricity" type="GPUParticles3D" parent="." unique_id=1859986776]
+emitting = false
+lifetime = 0.38
+one_shot = true
+explosiveness = 1.0
+randomness = 0.75
+visibility_aabb = AABB(-6, -6, -6, 12, 12, 12)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_swalv")
+draw_pass_1 = SubResource("CylinderMesh_sq560")

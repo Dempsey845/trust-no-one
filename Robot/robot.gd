@@ -75,6 +75,7 @@ enum State {
 
 @onready var hit_player: AudioStreamPlayer3D = $HitPlayer
 @onready var shoot_player: AudioStreamPlayer3D = $ShootPlayer
+@onready var surge_particles: SurgeParticles = $SurgeParticles
 
 var allegiance: Allegiance
 var current_state: State = State.STUNNED

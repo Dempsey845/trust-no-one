@@ -1,20 +1,43 @@
 [gd_scene format=3 uid="uid://c55b0ocsax1x7"]
 
 [ext_resource type="PackedScene" uid="uid://csaabvhfj7lxx" path="res://Player/ArmRig.glb" id="1_gp5af"]
+[ext_resource type="Script" uid="uid://cora23de6bfkg" path="res://Player/arm_rig.gd" id="2_kdnm7"]
+[ext_resource type="PackedScene" uid="uid://cg2rym2cikpl2" path="res://Rifle/Rifle.glb" id="2_wukb0"]
+[ext_resource type="PackedScene" uid="uid://bqw81t12rxm7d" path="res://Player/surge_particles.tscn" id="3_bgjat"]
 
 [node name="ArmRig" unique_id=1692403326 instance=ExtResource("1_gp5af")]
+script = ExtResource("2_kdnm7")
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(2037728026) index="0" unique_id=283207272]
-bones/0/rotation = Quaternion(0.5719097, -0.5882527, -0.39854115, 0.40993032)
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1547940796) index="0" unique_id=901718864]
+bones/0/rotation = Quaternion(0.6986011, -0.16445495, -0.6912532, -0.084144145)
 bones/1/rotation = Quaternion(0.08953625, -0.0020798168, -0.0049281386, 0.9959692)
-bones/4/rotation = Quaternion(0.44657362, 0.45933497, 0.5352456, 0.5505412)
-bones/5/rotation = Quaternion(0.7133836, 0.016570698, 0.003466248, 0.7005692)
+bones/4/position = Vector3(-0.26153845, 0.0013398494, -0.004167464)
+bones/4/rotation = Quaternion(0.49332333, 0.50742054, 0.49249166, 0.50656545)
+bones/5/rotation = Quaternion(0.1706672, 0.003964394, 0.00487531, 0.9853087)
 
-[node name="Cylinder" parent="Armature/Skeleton3D" index="0" unique_id=1147925037]
+[node name="Cylinder" parent="Armature/Skeleton3D" index="0" unique_id=1903945289]
 cast_shadow = 0
 
-[node name="Rifle" parent="." index="1" unique_id=1993722222]
+[node name="Hand_L_Attachment" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=185821657]
+transform = Transform3D(7.5354274e-07, -0.50805527, -0.8613244, -0.087156616, -0.8580465, 0.50612193, -0.9961944, 0.075069636, -0.04428122, 0.074018024, -0.38711715, 0.043825436)
+bone_name = "hand.l"
+bone_idx = 3
+
+[node name="RifleFollow" parent="Armature/Skeleton3D/Hand_L_Attachment" index="0" unique_id=1035632750 instance=ExtResource("2_wukb0")]
+transform = Transform3D(7.859817e-07, -1.0000004, 5.9661056e-07, -0.5080557, 1.4161262e-07, 0.86132485, -0.86132437, -9.621807e-07, -0.5080556, 0.011141879, -0.298999, 0.26230082)
+
+[node name="Hand_R_Attachment" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=531532759]
+transform = Transform3D(6.508639e-07, 0.33800262, 0.94114506, 0.9999997, 1.4901161e-07, -7.6232504e-07, -4.4571914e-07, 0.9411446, -0.33800262, -0.18424828, 0.0111421505, 0.41763982)
+bone_name = "hand.r"
+bone_idx = 7
+
+[node name="SurgeParticles" parent="Armature/Skeleton3D/Hand_R_Attachment" index="0" unique_id=87702212 instance=ExtResource("3_bgjat")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 4.2632564e-14, 0, 1, 0, 1.4210855e-14, -2.9802322e-08, 1, -4.0978193e-08, 0.09410694, -0.033821523)
+
+[node name="Rifle" parent="." index="1" unique_id=1739929516]
+visible = false
 cast_shadow = 0
 
-[node name="AnimationPlayer" parent="." index="2" unique_id=1755668587]
+[node name="AnimationPlayer" parent="." index="2" unique_id=4976848]
 autoplay = &"RifleHold"

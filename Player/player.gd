@@ -29,6 +29,9 @@ extends CharacterBody3D
 @export var hit_scene: PackedScene
 @onready var shoot_player: AudioStreamPlayer = $SoundEffects/ShootPlayer
 
+@export_category("Surge")
+@export var surge_damage: float = 100.0
+
 @export_category("Recoil")
 @export var recoil_x_rot: float = -5.0
 @export var recoil_z_pos: float = 0.05
@@ -36,7 +39,7 @@ extends CharacterBody3D
 @export var recoil_z_pos_ads: float = 0.02
 
 @export_range(0.05, 0.5) var recoil_kick_fraction: float = 0.2
-@export var arm_rig: Node3D
+@export var arm_rig: ArmRig
 
 @export_category("ADS")
 @export var normal_fov: float = 75.0
@@ -74,6 +77,9 @@ extends CharacterBody3D
 @onready var ads_animation_player: AnimationPlayer = $Head/Camera3D/ADS/ADS_AnimationPlayer
 @onready var player_health: PlayerHealth = %PlayerHealth
 @onready var camera_animation_player: AnimationPlayer = $Head/Camera3D/CameraAnimationPlayer
+@onready var surge_ray_cast: RayCast3D = %SurgeRayCast
+@onready var surge_target_marker: MeshInstance3D = $SurgeTargetMarker
+@onready var surge_area: Area3D = $SurgeArea
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
@@ -100,6 +106,9 @@ var active_recoil_position: float = 0.0
 
 var fov_tween: Tween
 
+var can_surge: bool = true
+var surge_targets: Array[Robot]
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -118,6 +127,18 @@ func _ready() -> void:
 		death_label.visible = true
 	)
 
+	arm_rig.surge_complete.connect(func():
+		can_surge = true
+
+		for surge_target: Robot in surge_targets:
+			if is_instance_valid(surge_target):
+				surge_target.surge_particles.reparent(get_tree().current_scene)
+				surge_target.surge_particles.play(true)
+				surge_target.take_hit(surge_damage)
+		
+		surge_targets.clear()
+	)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if !player_health.is_dead:
@@ -134,6 +155,39 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("pause"):
 		_toggle_mouse_capture()
+
+
+func _get_overlapping_surge_targets():
+	var overlapping_bodies = surge_area.get_overlapping_bodies()
+	for body in overlapping_bodies:
+		if body is not Robot:
+			continue
+		
+		var robot: Robot = body
+
+		if robot.allegiance != Robot.Allegiance.HOSTILE:
+			continue
+		
+		surge_targets.append(robot)
+
+func _update_surge_attack():
+	var collider = surge_ray_cast.get_collider()
+	if collider is Robot and collider.allegiance == Robot.Allegiance.HOSTILE:
+		surge_target_marker.visible = true
+		surge_target_marker.global_position = surge_ray_cast.get_collision_point()
+		surge_area.global_position = surge_ray_cast.get_collision_point()
+
+		if Input.is_action_just_pressed("surge"):
+			_get_overlapping_surge_targets()
+			arm_rig.play_surge()
+			can_surge = false
+
+func _process(_delta: float) -> void:
+	if can_surge and surge_ray_cast.is_colliding():
+		_update_surge_attack()
+	else:
+		surge_target_marker.visible = false
+
 
 
 func _physics_process(delta: float) -> void:
