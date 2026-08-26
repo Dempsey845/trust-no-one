@@ -217,6 +217,10 @@ func _complete_current_wave() -> void:
 
 	await upgrade_manager.selection_finished
 
+	await get_tree().create_timer(
+		time_between_waves
+	).timeout
+
 	start_next_wave()
 
 

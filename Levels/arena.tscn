@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cgkxtgf0ero5r" path="res://Player/player.tscn" id="1_avk14"]
 [ext_resource type="Script" uid="uid://jvdndnrjwk5" path="res://Systems/Upgrade/upgrade_manager.gd" id="2_m4a28"]
 [ext_resource type="PackedScene" uid="uid://o1dedc0gr8j2" path="res://Robot/robot.tscn" id="2_mnyru"]
-[ext_resource type="PackedScene" uid="uid://juit1yw23pjn" path="res://Systems/Wave/wave_ui.tscn" id="3_v81dn"]
+[ext_resource type="Script" uid="uid://b1qdf7vqj785u" path="res://Systems/companion_manager.gd" id="3_l70dj"]
+[ext_resource type="PackedScene" uid="uid://tfbrab0h0ntf" path="res://Systems/Wave/wave_ui.tscn" id="3_v81dn"]
 [ext_resource type="PackedScene" uid="uid://hdj1vh4lu55c" path="res://Systems/Upgrade/upgrade_selection.tscn" id="5_jyk0h"]
 
 [sub_resource type="Curve" id="Curve_0l0dn"]
@@ -88,6 +89,14 @@ script = ExtResource("2_m4a28")
 upgrade_selection = NodePath("../CanvasLayer/UpgradeSelection")
 player = NodePath("../Player")
 
+[node name="CompanionManager" type="Node" parent="." unique_id=845296366 node_paths=PackedStringArray("wave_manager", "player", "companion_container", "companion_spawn_points")]
+script = ExtResource("3_l70dj")
+wave_manager = NodePath("../WaveManager")
+companion_scene = ExtResource("2_mnyru")
+player = NodePath("../Player")
+companion_container = NodePath("../NavigationRegion3D/CompanionContainer")
+companion_spawn_points = [NodePath("../SpawnPoints/RobotSpawnNorth"), NodePath("../SpawnPoints/RobotSpawnWest"), NodePath("../SpawnPoints/RobotSpawnEast"), NodePath("../SpawnPoints/RobotSpawnSouthWest")]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2127511362]
 layer = 2
 
@@ -157,7 +166,7 @@ material = SubResource("Material_dark")
 
 [node name="CentralPlatform" type="CSGCylinder3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=954135293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-radius = 7.5
+radius = 6.0
 height = 1.0
 sides = 12
 material = SubResource("Material_structure")
@@ -177,22 +186,22 @@ sides = 10
 material = SubResource("Material_cover")
 
 [node name="CentralCoverNorth" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1217892897]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -5.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -4.2)
 size = Vector3(5, 1.7, 1.2)
 material = SubResource("Material_cover")
 
 [node name="CentralCoverSouth" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=1392735151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 5.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 4.2)
 size = Vector3(5, 1.7, 1.2)
 material = SubResource("Material_cover")
 
 [node name="CentralCoverWest" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=945957730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.35, 0)
 size = Vector3(1.2, 1.7, 5)
 material = SubResource("Material_cover")
 
 [node name="CentralCoverEast" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D" unique_id=344583212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.35, 0)
 size = Vector3(1.2, 1.7, 5)
 material = SubResource("Material_cover")
 
@@ -320,12 +329,14 @@ radius = 1.5
 height = 5.0
 material = SubResource("Material_dark")
 
-[node name="CompanionRobot" parent="NavigationRegion3D" unique_id=7832157 node_paths=PackedStringArray("player") instance=ExtResource("2_mnyru")]
+[node name="EnemyContainer" type="Node3D" parent="NavigationRegion3D" unique_id=1578745752]
+
+[node name="CompanionContainer" type="Node3D" parent="NavigationRegion3D" unique_id=1514437208]
+
+[node name="CompanionRobot" parent="NavigationRegion3D/CompanionContainer" unique_id=7832157 node_paths=PackedStringArray("player") instance=ExtResource("2_mnyru")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, -23)
 starting_allegiance = 0
-player = NodePath("../../Player")
-
-[node name="EnemyContainer" type="Node3D" parent="NavigationRegion3D" unique_id=1578745752]
+player = NodePath("../../../Player")
 
 [node name="EmissiveDetails" type="Node3D" parent="." unique_id=924391573]
 
