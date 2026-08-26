@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dj2ai2em0nqwj" path="res://Systems/Menus/main_menu.gd" id="1_main_menu"]
 [ext_resource type="PackedScene" uid="uid://b7ab33tamlmsv" path="res://Systems/Menus/settings_menu.tscn" id="2_fyaf0"]
 [ext_resource type="PackedScene" uid="uid://d17a0irsurqdp" path="res://Levels/arena.tscn" id="2_xvkc7"]
+[ext_resource type="PackedScene" uid="uid://ccdlhle0svfwr" path="res://Levels/tutorial.tscn" id="3_mrqp7"]
 
 [sub_resource type="Shader" id="Shader_background"]
 code = "shader_type canvas_item;
@@ -226,6 +227,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main_menu")
 game_scene = ExtResource("2_xvkc7")
+tutorial_scene = ExtResource("3_mrqp7")
 settings_menu = NodePath("SettingsMenu")
 
 [node name="Background" type="ColorRect" parent="." unique_id=280131178]
@@ -455,7 +457,21 @@ theme_override_styles/normal = SubResource("StyleBox_button_normal")
 theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
 theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
-text = "BEGIN SIMULATION"
+text = "PLAY"
+
+[node name="TutorialButton" type="Button" parent="MenuPanel/NavigationPanel/Buttons" unique_id=1782913890]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.5, 0.92, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "TUTORIAL"
 
 [node name="SettingsButton" type="Button" parent="MenuPanel/NavigationPanel/Buttons" unique_id=110534528]
 unique_name_in_owner = true
@@ -469,7 +485,7 @@ theme_override_styles/normal = SubResource("StyleBox_button_normal")
 theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
 theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
-text = "SYSTEM SETTINGS"
+text = "SETTINGS"
 
 [node name="QuitButton" type="Button" parent="MenuPanel/NavigationPanel/Buttons" unique_id=547943602]
 unique_name_in_owner = true
@@ -483,14 +499,14 @@ theme_override_styles/normal = SubResource("StyleBox_button_normal")
 theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
 theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
-text = "TERMINATE SESSION"
+text = "EXIT"
 
 [node name="WarningText" type="Label" parent="MenuPanel/NavigationPanel" unique_id=429181200]
 layout_mode = 0
 offset_left = 30.0
-offset_top = 372.0
+offset_top = 413.0
 offset_right = 314.0
-offset_bottom = 426.0
+offset_bottom = 467.0
 theme_override_colors/font_color = Color(0.18, 0.43, 0.57, 1)
 theme_override_font_sizes/font_size = 11
 text = "WARNING:
