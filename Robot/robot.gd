@@ -470,7 +470,7 @@ func _return_to_default_state() -> void:
 
 
 func _find_nearest_opponent() -> Node3D:
-	var nearest_target: Node3D
+	var nearest_target: Node3D = null
 	var nearest_distance_squared := (
 		target_search_range
 		* target_search_range

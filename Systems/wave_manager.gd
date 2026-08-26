@@ -180,7 +180,8 @@ func _on_enemy_removed() -> void:
 	if living_enemy_count > 0:
 		return
 
-	_complete_current_wave()
+	if is_inside_tree():
+		_complete_current_wave()
 
 
 func _register_failed_spawn() -> void:

@@ -1,0 +1,521 @@
+[gd_scene format=3 uid="uid://b7ab33tamlmsv"]
+
+[ext_resource type="Script" uid="uid://dxstnp1l701qw" path="res://settings_menu.gd" id="1_xpyvb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_outer"]
+bg_color = Color(0.006, 0.016, 0.04, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.46, 0.8, 0.96)
+corner_radius_top_left = 10
+corner_radius_top_right = 26
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 26
+shadow_color = Color(0, 0.18, 0.42, 0.75)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_section"]
+bg_color = Color(0.01, 0.034, 0.072, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.25, 0.47, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 18
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_slider"]
+bg_color = Color(0.004, 0.015, 0.035, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.22, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_slider_fill"]
+bg_color = Color(0, 0.52, 0.9, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.9, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_normal"]
+bg_color = Color(0.012, 0.055, 0.105, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.3, 0.55, 0.9)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_pressed"]
+bg_color = Color(0.02, 0.23, 0.32, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6, 0.98, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_hover"]
+bg_color = Color(0.015, 0.14, 0.23, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1, 0.82, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0.5, 1, 0.6)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.96, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+
+[node name="SettingsMenu" type="Control" unique_id=649641167]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xpyvb")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=2091681134]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.001, 0.006, 0.018, 0.88)
+
+[node name="BackdropGlow" type="ColorRect" parent="." unique_id=928111092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.12, 0.22, 0.15)
+
+[node name="SettingsPanel" type="Panel" parent="." unique_id=1460438183]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -305.0
+offset_right = 460.0
+offset_bottom = 305.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_outer")
+
+[node name="TopAccent" type="ColorRect" parent="SettingsPanel" unique_id=2044354321]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 15.0
+offset_right = 360.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.05, 0.8, 1, 1)
+
+[node name="TopAccentEnd" type="ColorRect" parent="SettingsPanel" unique_id=1227951070]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 15.0
+offset_right = 408.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.05, 0.34, 0.58, 1)
+
+[node name="SystemLabel" type="Label" parent="SettingsPanel" unique_id=2114885217]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 29.0
+offset_right = 430.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.05, 0.62, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "SYSTEM CONFIGURATION // ACCESS GRANTED"
+
+[node name="Title" type="Label" parent="SettingsPanel" unique_id=1056733675]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 55.0
+offset_right = 884.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0.58, 0.96, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.48, 1, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 30
+text = "SYSTEM SETTINGS"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SettingsPanel" unique_id=962127691]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 98.0
+offset_right = 840.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.3, 0.57, 0.73, 1)
+theme_override_font_sizes/font_size = 13
+text = "Adjust audiovisual and rendering parameters."
+horizontal_alignment = 1
+
+[node name="AudioPanel" type="Panel" parent="SettingsPanel" unique_id=34863227]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 142.0
+offset_right = 444.0
+offset_bottom = 509.0
+theme_override_styles/panel = SubResource("StyleBox_section")
+
+[node name="AudioTitle" type="Label" parent="SettingsPanel/AudioPanel" unique_id=1649372320]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 386.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.15, 0.78, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "AUDIO SYSTEMS"
+
+[node name="AudioDivider" type="ColorRect" parent="SettingsPanel/AudioPanel" unique_id=417653762]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 52.0
+offset_right = 386.0
+offset_bottom = 54.0
+mouse_filter = 2
+color = Color(0, 0.4, 0.7, 0.8)
+
+[node name="MasterLabel" type="Label" parent="SettingsPanel/AudioPanel" unique_id=1233939]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 79.0
+offset_right = 270.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.48, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "MASTER OUTPUT"
+
+[node name="MasterValue" type="Label" parent="SettingsPanel/AudioPanel" unique_id=1455861540]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 305.0
+offset_top = 79.0
+offset_right = 385.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.6, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+
+[node name="MasterSlider" type="HSlider" parent="SettingsPanel/AudioPanel" unique_id=479067917]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 108.0
+offset_right = 385.0
+offset_bottom = 136.0
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBox_slider")
+theme_override_styles/grabber_area = SubResource("StyleBox_slider_fill")
+value = 100.0
+
+[node name="MusicLabel" type="Label" parent="SettingsPanel/AudioPanel" unique_id=869694210]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 164.0
+offset_right = 270.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(0.48, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "MUSIC CHANNEL"
+
+[node name="MusicValue" type="Label" parent="SettingsPanel/AudioPanel" unique_id=421274941]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 305.0
+offset_top = 164.0
+offset_right = 385.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(0.6, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "80%"
+horizontal_alignment = 2
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/AudioPanel" unique_id=415912941]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 193.0
+offset_right = 385.0
+offset_bottom = 221.0
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBox_slider")
+theme_override_styles/grabber_area = SubResource("StyleBox_slider_fill")
+value = 80.0
+
+[node name="SFXLabel" type="Label" parent="SettingsPanel/AudioPanel" unique_id=1574985285]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 249.0
+offset_right = 270.0
+offset_bottom = 273.0
+theme_override_colors/font_color = Color(0.48, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "SFX CHANNEL"
+
+[node name="SFXValue" type="Label" parent="SettingsPanel/AudioPanel" unique_id=1546483246]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 305.0
+offset_top = 249.0
+offset_right = 385.0
+offset_bottom = 273.0
+theme_override_colors/font_color = Color(0.6, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/AudioPanel" unique_id=556154923]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 278.0
+offset_right = 385.0
+offset_bottom = 306.0
+mouse_default_cursor_shape = 2
+theme_override_styles/slider = SubResource("StyleBox_slider")
+theme_override_styles/grabber_area = SubResource("StyleBox_slider_fill")
+value = 100.0
+
+[node name="GraphicsPanel" type="Panel" parent="SettingsPanel" unique_id=827885986]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 142.0
+offset_right = 885.0
+offset_bottom = 509.0
+theme_override_styles/panel = SubResource("StyleBox_section")
+
+[node name="GraphicsTitle" type="Label" parent="SettingsPanel/GraphicsPanel" unique_id=93528674]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 386.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.15, 0.78, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "GRAPHICS SYSTEMS"
+
+[node name="GraphicsDivider" type="ColorRect" parent="SettingsPanel/GraphicsPanel" unique_id=221383056]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 52.0
+offset_right = 386.0
+offset_bottom = 54.0
+mouse_filter = 2
+color = Color(0, 0.4, 0.7, 0.8)
+
+[node name="WindowModeLabel" type="Label" parent="SettingsPanel/GraphicsPanel" unique_id=477620900]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 70.0
+offset_right = 170.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(0.48, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "WINDOW MODE"
+
+[node name="WindowMode" type="OptionButton" parent="SettingsPanel/GraphicsPanel" unique_id=264408915]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 184.0
+offset_top = 66.0
+offset_right = 386.0
+offset_bottom = 106.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+
+[node name="ResolutionLabel" type="Label" parent="SettingsPanel/GraphicsPanel" unique_id=712911524]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 128.0
+offset_right = 170.0
+offset_bottom = 152.0
+theme_override_colors/font_color = Color(0.48, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "RESOLUTION"
+
+[node name="Resolution" type="OptionButton" parent="SettingsPanel/GraphicsPanel" unique_id=309850210]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 184.0
+offset_top = 124.0
+offset_right = 386.0
+offset_bottom = 164.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+
+[node name="QualityLabel" type="Label" parent="SettingsPanel/GraphicsPanel" unique_id=1610114323]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 186.0
+offset_right = 170.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(0.48, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "QUALITY"
+
+[node name="Quality" type="OptionButton" parent="SettingsPanel/GraphicsPanel" unique_id=1072815602]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 184.0
+offset_top = 182.0
+offset_right = 386.0
+offset_bottom = 222.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+
+[node name="VSyncLabel" type="Label" parent="SettingsPanel/GraphicsPanel" unique_id=721968841]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 250.0
+offset_right = 170.0
+offset_bottom = 274.0
+theme_override_colors/font_color = Color(0.48, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "VERTICAL SYNC"
+
+[node name="VSync" type="CheckButton" parent="SettingsPanel/GraphicsPanel" unique_id=208706301]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 184.0
+offset_top = 242.0
+offset_right = 386.0
+offset_bottom = 282.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+button_pressed = true
+text = "ENABLED"
+
+[node name="GraphicsNote" type="Label" parent="SettingsPanel/GraphicsPanel" unique_id=1363665805]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 309.0
+offset_right = 386.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(0.15, 0.4, 0.55, 1)
+theme_override_font_sizes/font_size = 11
+text = "GRAPHICS CHANGES APPLY WHEN CONFIRMED."
+horizontal_alignment = 1
+
+[node name="FooterDivider" type="ColorRect" parent="SettingsPanel" unique_id=1933215627]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 532.0
+offset_right = 760.0
+offset_bottom = 534.0
+mouse_filter = 2
+color = Color(0, 0.32, 0.55, 0.7)
+
+[node name="FooterButtons" type="HBoxContainer" parent="SettingsPanel" unique_id=1135614066]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 548.0
+offset_right = 730.0
+offset_bottom = 592.0
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="DefaultsButton" type="Button" parent="SettingsPanel/FooterButtons" unique_id=1479151791]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.45, 0.8, 0.95, 1)
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "RESTORE DEFAULTS"
+
+[node name="ApplyButton" type="Button" parent="SettingsPanel/FooterButtons" unique_id=540416742]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "APPLY"
+
+[node name="BackButton" type="Button" parent="SettingsPanel/FooterButtons" unique_id=398271648]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.45, 0.8, 0.95, 1)
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "BACK"

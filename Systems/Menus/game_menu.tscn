@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://dbrw5cybilor1"]
+
+[ext_resource type="Script" uid="uid://dxe6poyx466ve" path="res://Systems/Menus/game_menu.gd" id="1_doxwd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_menu_panel"]
+bg_color = Color(0.008, 0.018, 0.045, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.02, 0.55, 0.92, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 26
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 26
+shadow_color = Color(0, 0.16, 0.38, 0.75)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_normal"]
+bg_color = Color(0.012, 0.055, 0.105, 0.96)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.02, 0.28, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 13
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_pressed"]
+bg_color = Color(0.03, 0.32, 0.48, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.45, 0.95, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 13
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_hover"]
+bg_color = Color(0.015, 0.16, 0.27, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.08, 0.75, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 13
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 13
+shadow_color = Color(0, 0.5, 1, 0.55)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_focus"]
+bg_color = Color(0.015, 0.14, 0.24, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.2, 0.85, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 13
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 13
+shadow_color = Color(0, 0.55, 1, 0.65)
+shadow_size = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_danger_hover"]
+bg_color = Color(0.24, 0.035, 0.07, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(1, 0.22, 0.32, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 13
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 13
+shadow_color = Color(0.7, 0, 0.08, 0.55)
+shadow_size = 8
+
+[node name="GameMenu" type="Control" unique_id=1430405530]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_doxwd")
+main_menu_scene = "uid://cr08yvs63oq14"
+
+[node name="BackgroundDim" type="ColorRect" parent="." unique_id=2069603170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.002, 0.008, 0.02, 0.78)
+
+[node name="ScanlineTop" type="ColorRect" parent="." unique_id=1597649631]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0.62, 1, 0.8)
+
+[node name="ScanlineBottom" type="ColorRect" parent="." unique_id=137795770]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0.35, 0.65, 0.8)
+
+[node name="MenuPanel" type="Panel" parent="." unique_id=1140288332]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -284.0
+offset_right = 220.0
+offset_bottom = 284.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_menu_panel")
+
+[node name="TopAccent" type="ColorRect" parent="MenuPanel" unique_id=1625208170]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 14.0
+offset_right = 286.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.05, 0.76, 1, 1)
+
+[node name="AccentEnd" type="ColorRect" parent="MenuPanel" unique_id=620768334]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 14.0
+offset_right = 376.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.02, 0.25, 0.47, 1)
+
+[node name="LeftDecoration" type="ColorRect" parent="MenuPanel" unique_id=30006781]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 62.0
+offset_right = 11.0
+offset_bottom = 506.0
+mouse_filter = 2
+color = Color(0, 0.5, 0.85, 0.8)
+
+[node name="RightDecoration" type="ColorRect" parent="MenuPanel" unique_id=1662969771]
+layout_mode = 0
+offset_left = 429.0
+offset_top = 62.0
+offset_right = 433.0
+offset_bottom = 506.0
+mouse_filter = 2
+color = Color(0, 0.5, 0.85, 0.8)
+
+[node name="Title" type="Label" parent="MenuPanel" unique_id=1540301600]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 38.0
+offset_right = 406.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.55, 0.96, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.45, 0.9, 0.85)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 30
+text = "SYSTEM PAUSED"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="MenuPanel" unique_id=610215743]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 84.0
+offset_right = 406.0
+offset_bottom = 109.0
+theme_override_colors/font_color = Color(0.12, 0.55, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "COMBAT OPERATIONS SUSPENDED"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="MenuPanel" unique_id=936265996]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 122.0
+offset_right = 376.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(0, 0.32, 0.55, 0.85)
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MenuPanel" unique_id=714771692]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 150.0
+offset_right = 385.0
+offset_bottom = 442.0
+theme_override_constants/separation = 14
+
+[node name="ResumeButton" type="Button" parent="MenuPanel/ButtonContainer" unique_id=1972063480]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_colors/font_focus_color = Color(0.8, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "RESUME OPERATION"
+
+[node name="SettingsButton" type="Button" parent="MenuPanel/ButtonContainer" unique_id=1477544226]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_colors/font_focus_color = Color(0.8, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "SETTINGS"
+
+[node name="MainMenuButton" type="Button" parent="MenuPanel/ButtonContainer" unique_id=340481309]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.9, 1, 1)
+theme_override_colors/font_focus_color = Color(0.8, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "RETURN TO MAIN MENU"
+
+[node name="QuitButton" type="Button" parent="MenuPanel/ButtonContainer" unique_id=2124578340]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.48, 0.55, 1)
+theme_override_colors/font_focus_color = Color(1, 0.75, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.75, 0.78, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_danger_hover")
+theme_override_styles/hover = SubResource("StyleBox_danger_hover")
+theme_override_styles/focus = SubResource("StyleBox_danger_hover")
+text = "TERMINATE SESSION"
+
+[node name="Footer" type="Label" parent="MenuPanel" unique_id=886515551]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 516.0
+offset_right = 406.0
+offset_bottom = 544.0
+theme_override_colors/font_color = Color(0.1, 0.4, 0.58, 1)
+theme_override_font_sizes/font_size = 11
+text = "[ ESC / START ]  RESUME"
+horizontal_alignment = 1
