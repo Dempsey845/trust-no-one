@@ -11,9 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://hdj1vh4lu55c" path="res://Systems/Upgrade/upgrade_selection.tscn" id="5_jyk0h"]
 [ext_resource type="PackedScene" uid="uid://b7ab33tamlmsv" path="res://Systems/Menus/settings_menu.tscn" id="7_7nfo8"]
 [ext_resource type="PackedScene" uid="uid://dbrw5cybilor1" path="res://Systems/Menus/game_menu.tscn" id="7_oxiwt"]
+[ext_resource type="PackedScene" uid="uid://bqdvdv5vapxlw" path="res://Systems/Wave/waves_complete_ui.tscn" id="10_8ni3n"]
 
 [sub_resource type="Curve" id="Curve_0l0dn"]
-_data = [Vector2(0.008287296, 0.027972102), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0.24043721), 0.0, 0.0, 0, 0, Vector2(0.99723744, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0.008287296, 0.027972102), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0.2711864), 0.0, 0.0, 0, 0, Vector2(0.99723744, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3iomx"]
@@ -84,8 +85,12 @@ player = NodePath("../Player")
 enemy_container = NodePath("../NavigationRegion3D/EnemyContainer")
 enemy_spawn_points = [NodePath("../SpawnPoints/RobotSpawnNorthWest"), NodePath("../SpawnPoints/RobotSpawnNorthWest3"), NodePath("../SpawnPoints/RobotSpawnNorthWest2"), NodePath("../SpawnPoints/RobotSpawnNorth"), NodePath("../SpawnPoints/RobotSpawnNorth3"), NodePath("../SpawnPoints/RobotSpawnNorth2"), NodePath("../SpawnPoints/RobotSpawnNorthEast"), NodePath("../SpawnPoints/RobotSpawnNorthEast3"), NodePath("../SpawnPoints/RobotSpawnNorthEast2"), NodePath("../SpawnPoints/RobotSpawnWest"), NodePath("../SpawnPoints/RobotSpawnWest3"), NodePath("../SpawnPoints/RobotSpawnWest2"), NodePath("../SpawnPoints/RobotSpawnEast"), NodePath("../SpawnPoints/RobotSpawnEast3"), NodePath("../SpawnPoints/RobotSpawnEast2"), NodePath("../SpawnPoints/RobotSpawnSouthWest"), NodePath("../SpawnPoints/RobotSpawnSouthWest3"), NodePath("../SpawnPoints/RobotSpawnSouthWest2"), NodePath("../SpawnPoints/RobotSpawnSouthEast"), NodePath("../SpawnPoints/RobotSpawnSouthEast2"), NodePath("../SpawnPoints/RobotSpawnSouthEast3")]
 difficulty_curve = SubResource("Curve_0l0dn")
-maximum_waves = 50
+maximum_waves = 20
 upgrade_manager = NodePath("../UpgradeManager")
+projectile_speed = 15.0
+attack_damage = 3.0
+attacks_per_second = 2.0
+maximum_health = 30.0
 
 [node name="WaveCompletePlayer" type="AudioStreamPlayer" parent="WaveManager" unique_id=1932608182]
 process_mode = 3
@@ -138,6 +143,11 @@ visible = false
 settings_menu = NodePath("../SettingsMenu")
 
 [node name="SettingsMenu" parent="CanvasLayer" unique_id=649641167 instance=ExtResource("7_7nfo8")]
+
+[node name="WavesCompleteUI" parent="CanvasLayer" unique_id=808692758 node_paths=PackedStringArray("wave_manager") instance=ExtResource("10_8ni3n")]
+visible = false
+z_index = 10
+wave_manager = NodePath("../../WaveManager")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=576645814]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)

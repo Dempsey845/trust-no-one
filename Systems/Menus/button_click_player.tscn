@@ -5,4 +5,5 @@
 
 [node name="ButtonClickPlayer" type="AudioStreamPlayer" unique_id=740273175]
 stream = ExtResource("1_m4jhu")
+bus = &"SFX"
 script = ExtResource("2_jpqm8")

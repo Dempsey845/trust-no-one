@@ -1,0 +1,408 @@
+[gd_scene format=3 uid="uid://bqdvdv5vapxlw"]
+
+[ext_resource type="Script" uid="uid://cri17sh8dvowb" path="res://Systems/Wave/waves_complete_ui.gd" id="1_50l0w"]
+[ext_resource type="PackedScene" uid="uid://d0kn0dktb8kqg" path="res://Systems/Menus/button_click_player.tscn" id="2_jjrft"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_popup"]
+bg_color = Color(0.006, 0.017, 0.042, 0.985)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.04, 0.62, 0.96, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 32
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 32
+shadow_color = Color(0, 0.2, 0.48, 0.8)
+shadow_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_badge"]
+bg_color = Color(0.008, 0.09, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.14, 0.82, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 22
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0.5, 1, 0.5)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat"]
+bg_color = Color(0.008, 0.035, 0.07, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.02, 0.28, 0.48, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_normal"]
+bg_color = Color(0.01, 0.055, 0.105, 1)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.02, 0.3, 0.52, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_pressed"]
+bg_color = Color(0.025, 0.3, 0.45, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.5, 0.96, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_hover"]
+bg_color = Color(0.015, 0.17, 0.29, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.12, 0.82, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0.5, 1, 0.6)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_focus"]
+bg_color = Color(0.015, 0.145, 0.25, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(0.25, 0.9, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0.55, 1, 0.7)
+shadow_size = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_quit_hover"]
+bg_color = Color(0.23, 0.025, 0.055, 1)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 3
+border_width_bottom = 2
+border_color = Color(1, 0.2, 0.3, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 14
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 14
+shadow_color = Color(0.75, 0, 0.08, 0.55)
+shadow_size = 8
+
+[node name="WavesCompleteUI" type="Control" unique_id=808692758]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_50l0w")
+
+[node name="BackgroundDim" type="ColorRect" parent="." unique_id=700085015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.001, 0.006, 0.018, 0.84)
+
+[node name="TopScreenGlow" type="ColorRect" parent="." unique_id=628995651]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.05, 0.75, 1, 0.85)
+
+[node name="BottomScreenGlow" type="ColorRect" parent="." unique_id=2061806234]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.38, 0.7, 0.85)
+
+[node name="PopupPanel" type="Panel" parent="." unique_id=275915397]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -315.0
+offset_right = 310.0
+offset_bottom = 315.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_popup")
+
+[node name="TopAccent" type="ColorRect" parent="PopupPanel" unique_id=2020245356]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 15.0
+offset_right = 430.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.08, 0.8, 1, 1)
+
+[node name="AccentEnd" type="ColorRect" parent="PopupPanel" unique_id=656839024]
+layout_mode = 0
+offset_left = 437.0
+offset_top = 15.0
+offset_right = 553.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.02, 0.27, 0.5, 1)
+
+[node name="LeftDecoration" type="ColorRect" parent="PopupPanel" unique_id=164518610]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 76.0
+offset_right = 12.0
+offset_bottom = 550.0
+mouse_filter = 2
+color = Color(0, 0.55, 0.92, 0.8)
+
+[node name="RightDecoration" type="ColorRect" parent="PopupPanel" unique_id=1524763076]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 76.0
+offset_right = 612.0
+offset_bottom = 550.0
+mouse_filter = 2
+color = Color(0, 0.55, 0.92, 0.8)
+
+[node name="StatusCode" type="Label" parent="PopupPanel" unique_id=340388475]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 36.0
+offset_right = 578.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0.08, 0.52, 0.75, 1)
+theme_override_font_sizes/font_size = 12
+text = "OPERATION STATUS // COMPLETE"
+horizontal_alignment = 1
+
+[node name="VictoryBadge" type="Panel" parent="PopupPanel" unique_id=1806363917]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 72.0
+offset_right = 375.0
+offset_bottom = 202.0
+theme_override_styles/panel = SubResource("StyleBox_badge")
+
+[node name="BadgeIcon" type="Label" parent="PopupPanel/VictoryBadge" unique_id=1831725989]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.55, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.55, 1, 0.95)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 60
+text = "✓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="PopupPanel" unique_id=54553464]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 216.0
+offset_right = 580.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0.62, 0.98, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.48, 0.95, 0.9)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 31
+text = "ALL WAVES CLEARED"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="PopupPanel" unique_id=1721750001]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 266.0
+offset_right = 575.0
+offset_bottom = 293.0
+theme_override_colors/font_color = Color(0.2, 0.65, 0.85, 1)
+theme_override_font_sizes/font_size = 13
+text = "HOSTILE NETWORK SUPPRESSED"
+horizontal_alignment = 1
+
+[node name="TrustMessage" type="Label" parent="PopupPanel" unique_id=1055802599]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 304.0
+offset_right = 565.0
+offset_bottom = 332.0
+theme_override_colors/font_color = Color(1, 0.55, 0.16, 1)
+theme_override_font_sizes/font_size = 13
+text = "YOU SURVIVED - BUT CAN YOU TRUST WHO REMAINS?"
+horizontal_alignment = 1
+
+[node name="WaveStat" type="Panel" parent="PopupPanel" unique_id=1410933146]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 351.0
+offset_right = 445.0
+offset_bottom = 413.0
+theme_override_styles/panel = SubResource("StyleBox_stat")
+
+[node name="WaveLabel" type="Label" parent="PopupPanel/WaveStat" unique_id=1697870891]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 10.0
+offset_right = 176.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.12, 0.62, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+text = "WAVES SURVIVED"
+
+[node name="WaveValue" type="Label" parent="PopupPanel/WaveStat" unique_id=1030034316]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 177.0
+offset_top = 7.0
+offset_right = 250.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.62, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "10"
+horizontal_alignment = 2
+
+[node name="WaveStatus" type="Label" parent="PopupPanel/WaveStat" unique_id=2003501952]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 34.0
+offset_right = 250.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(0.08, 0.35, 0.52, 1)
+theme_override_font_sizes/font_size = 10
+text = "ARENA CONTROL RESTORED"
+
+[node name="Divider" type="ColorRect" parent="PopupPanel" unique_id=581950482]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 432.0
+offset_right = 535.0
+offset_bottom = 434.0
+mouse_filter = 2
+color = Color(0, 0.34, 0.58, 0.85)
+
+[node name="Buttons" type="HBoxContainer" parent="PopupPanel" unique_id=987142060]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 458.0
+offset_right = 582.0
+offset_bottom = 520.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="PopupPanel/Buttons" unique_id=596381106]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.92, 1, 1)
+theme_override_colors/font_focus_color = Color(0.85, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.85, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "RETRY"
+
+[node name="ButtonClickPlayer" parent="PopupPanel/Buttons/RetryButton" unique_id=740273175 instance=ExtResource("2_jjrft")]
+
+[node name="MainMenuButton" type="Button" parent="PopupPanel/Buttons" unique_id=2140285368]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.92, 1, 1)
+theme_override_colors/font_focus_color = Color(0.85, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.85, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/focus = SubResource("StyleBox_button_focus")
+text = "MAIN MENU"
+
+[node name="ButtonClickPlayer" parent="PopupPanel/Buttons/MainMenuButton" unique_id=1990018042 instance=ExtResource("2_jjrft")]
+
+[node name="QuitButton" type="Button" parent="PopupPanel/Buttons" unique_id=1545885005]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.48, 0.55, 1)
+theme_override_colors/font_focus_color = Color(1, 0.76, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.76, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_button_normal")
+theme_override_styles/pressed = SubResource("StyleBox_quit_hover")
+theme_override_styles/hover = SubResource("StyleBox_quit_hover")
+theme_override_styles/focus = SubResource("StyleBox_quit_hover")
+text = "QUIT"
+
+[node name="Footer" type="Label" parent="PopupPanel" unique_id=1534643937]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 547.0
+offset_right = 575.0
+offset_bottom = 574.0
+theme_override_colors/font_color = Color(0.08, 0.36, 0.52, 1)
+theme_override_font_sizes/font_size = 10
+text = "MISSION ARCHIVE // TRUST PROTOCOL UNRESOLVED"
+horizontal_alignment = 1
+
+[node name="BottomAccent" type="ColorRect" parent="PopupPanel" unique_id=1121962915]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 598.0
+offset_right = 420.0
+offset_bottom = 602.0
+mouse_filter = 2
+color = Color(0.04, 0.68, 1, 0.9)
+
+[node name="BottomAccentEnd" type="ColorRect" parent="PopupPanel" unique_id=17512935]
+layout_mode = 0
+offset_left = 427.0
+offset_top = 598.0
+offset_right = 553.0
+offset_bottom = 602.0
+mouse_filter = 2
+color = Color(0.01, 0.22, 0.42, 0.9)
