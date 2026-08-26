@@ -34,7 +34,7 @@ func _ready() -> void:
 		)
 
 
-func offer_upgrade_selection() -> void:
+func offer_upgrade_selection(wave_number: int) -> void:
 	if selection_open:
 		return
 
@@ -51,7 +51,8 @@ func offer_upgrade_selection() -> void:
 		return
 
 	var offered_upgrades := _get_random_upgrades(
-		offered_upgrade_count
+		offered_upgrade_count,
+		wave_number
 	)
 
 	if offered_upgrades.is_empty():
@@ -69,18 +70,21 @@ func offer_upgrade_selection() -> void:
 	)
 
 
-func _get_random_upgrades(amount: int) -> Array:
+func _get_random_upgrades(
+	amount: int,
+	wave_number: int
+) -> Array[Dictionary]:
 	var available_upgrades: Array[Dictionary] = []
 
 	for upgrade in upgrade_pool:
-		if _is_upgrade_available(upgrade):
+		if _is_upgrade_available(upgrade, wave_number):
 			available_upgrades.append(
 				_create_display_upgrade(upgrade)
 			)
 
 	available_upgrades.shuffle()
 
-	var selected_upgrades: Array = []
+	var selected_upgrades: Array[Dictionary] = []
 	var selection_count := mini(
 		amount,
 		available_upgrades.size()
@@ -95,8 +99,17 @@ func _get_random_upgrades(amount: int) -> Array:
 
 
 func _is_upgrade_available(
-	upgrade: Dictionary
+	upgrade: Dictionary,
+	wave_number: int
 ) -> bool:
+	var minimum_wave: int = upgrade.get(
+		"minimum_wave",
+		1
+	)
+
+	if wave_number < minimum_wave:
+		return false
+
 	var upgrade_id: String = upgrade.get(
 		"id",
 		""
@@ -126,7 +139,6 @@ func _is_upgrade_available(
 			return false
 
 	return true
-
 
 func _create_display_upgrade(
 	upgrade: Dictionary
@@ -233,7 +245,8 @@ func _create_upgrade_pool() -> void:
 			"description": (
 				"Increase stabiliser damage by 20%."
 			),
-			"max_level": 5
+			"max_level": 5,
+			"minimum_wave": 1
 		},
 		{
 			"id": "fire_rate",
@@ -243,7 +256,8 @@ func _create_upgrade_pool() -> void:
 			"description": (
 				"Increase weapon fire rate by 15%."
 			),
-			"max_level": 5
+			"max_level": 5,
+			"minimum_wave": 1
 		},
 		{
 			"id": "movement_speed",
@@ -253,7 +267,8 @@ func _create_upgrade_pool() -> void:
 			"description": (
 				"Increase movement speed by 10%."
 			),
-			"max_level": 5
+			"max_level": 5,
+			"minimum_wave": 1
 		},
 		{
 			"id": "maximum_health",
@@ -263,7 +278,8 @@ func _create_upgrade_pool() -> void:
 			"description": (
 				"Increase maximum health by 20."
 			),
-			"max_level": 5
+			"max_level": 5,
+			"minimum_wave": 1
 		},
 		{
 			"id": "jump_power",
@@ -273,7 +289,8 @@ func _create_upgrade_pool() -> void:
 			"description": (
 				"Increase jump power by 10%."
 			),
-			"max_level": 3
+			"max_level": 3,
+			"minimum_wave": 1
 		},
 		{
 			"id": "damage_resistance",
@@ -284,7 +301,8 @@ func _create_upgrade_pool() -> void:
 				"Increase the delay between incoming "
 				+ "damage by 0.05 seconds."
 			),
-			"max_level": 4
+			"max_level": 4,
+			"minimum_wave": 1
 		},
 		{
 			"id": "repair",
@@ -294,7 +312,8 @@ func _create_upgrade_pool() -> void:
 			"description": (
 				"Immediately restore 35 health."
 			),
-			"max_level": 999
+			"max_level": 999,
+			"minimum_wave": 1
 		},
 		{
 			"id": "surge_attack",
@@ -304,6 +323,7 @@ func _create_upgrade_pool() -> void:
 			"description": (
 				"Pressing F/■/X on a target causes a surge!"
 			),
-			"max_level": 1
+			"max_level": 1,
+			"minimum_wave": 5
 		}
 	]

@@ -217,7 +217,7 @@ func _complete_current_wave() -> void:
 		time_between_waves
 	).timeout
 
-	upgrade_manager.offer_upgrade_selection()
+	upgrade_manager.offer_upgrade_selection(current_wave)
 
 	await upgrade_manager.selection_finished
 
