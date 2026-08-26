@@ -76,6 +76,7 @@ enum State {
 @onready var hit_player: AudioStreamPlayer3D = $HitPlayer
 @onready var shoot_player: AudioStreamPlayer3D = $ShootPlayer
 @onready var surge_particles: SurgeParticles = $SurgeParticles
+@onready var corrupt_player: AudioStreamPlayer3D = $CorruptPlayer
 
 var allegiance: Allegiance
 var current_state: State = State.STUNNED
@@ -424,6 +425,8 @@ func _finish_corruption() -> void:
 		current_health,
 		corrupted_health
 	)
+
+	corrupt_player.play()
 
 	corrupted.emit()
 

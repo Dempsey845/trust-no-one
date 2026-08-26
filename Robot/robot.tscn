@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://75mnn55wx5hm" path="res://Robot/Corruption/robot_corrupted_particles.tscn" id="7_kikmx"]
 [ext_resource type="AudioStream" uid="uid://u6obd1bklu3d" path="res://Audio/SoundEffects/shoot_sfx.mp3" id="8_nmc5y"]
 [ext_resource type="PackedScene" uid="uid://bqw81t12rxm7d" path="res://Player/surge_particles.tscn" id="9_8v8gi"]
+[ext_resource type="AudioStream" uid="uid://ombfw7m5bkfv" path="res://Audio/SoundEffects/robot_corrupt_sfx.mp3" id="10_be5y7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -210,5 +211,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90000004, -0.2)
 
 [node name="Electricity" parent="SurgeParticles" index="0" unique_id=1859986776]
 process_material = SubResource("ParticleProcessMaterial_8v8gi")
+
+[node name="CorruptPlayer" type="AudioStreamPlayer3D" parent="." unique_id=2129547162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+stream = ExtResource("10_be5y7")
+volume_db = 5.0
+max_db = 6.0
+bus = &"SFX"
 
 [editable path="SurgeParticles"]
