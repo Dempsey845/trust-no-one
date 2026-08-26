@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://crxmddjtdpg2n"]
+
+[ext_resource type="PackedScene" uid="uid://cg2rym2cikpl2" path="res://Rifle/Rifle.glb" id="1_ub8jb"]
+
+[node name="Rifle" unique_id=1574360268 instance=ExtResource("1_ub8jb")]
+
+[node name="Rifle" parent="." index="0" unique_id=1101452405]
+cast_shadow = 0

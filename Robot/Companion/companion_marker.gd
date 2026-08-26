@@ -8,7 +8,7 @@ extends MeshInstance3D
 
 var shown: bool
 
-var base_emission_color: Color
+var base_emission_color: Color = Color.from_rgba8(0, 255, 255)
 
 func _ready() -> void:
     if robot.starting_allegiance != Robot.Allegiance.COMPANION:
@@ -16,9 +16,6 @@ func _ready() -> void:
         return
 
     robot.damage_taken.connect(_on_robot_damage_taken)
-    robot.health_changed.connect(_on_robot_health_changed)
-
-    base_emission_color = emission_material.emission
 
     _show_marker()
 
@@ -34,7 +31,7 @@ func _on_robot_damage_taken():
     if shown and !animation_player.is_playing():
         animation_player.play("hit")
 
-func _on_robot_health_changed(_current, _maximum):
+func _process(_delta: float) -> void:
     if robot.is_corrupted_companion:
         emission_material.emission = corrupted_emission_color
     else:

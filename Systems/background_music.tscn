@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://0mu0evwvw34f"]
+
+[ext_resource type="AudioStream" uid="uid://dw12gkuyvsgww" path="res://Audio/SoundEffects/music.mp3" id="1_tcu6i"]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" unique_id=2074289092]
+process_mode = 3
+stream = ExtResource("1_tcu6i")
+volume_db = -15.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true

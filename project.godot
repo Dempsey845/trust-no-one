@@ -10,14 +10,18 @@ config_version=5
 
 [application]
 
-config/name="TrustNoOne"
+config/name="Trust // Protocol"
 run/main_scene="uid://cr08yvs63oq14"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://dhx858b6ube7g"
 
 [audio]
 
 buses/default_bus_layout="uid://dp4s7rififgn8"
+
+[autoload]
+
+BackgroundMusic="*uid://0mu0evwvw34f"
 
 [display]
 

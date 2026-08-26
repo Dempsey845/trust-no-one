@@ -332,7 +332,7 @@ func _apply_graphics() -> void:
 
 
 func _center_window() -> void:
-	var screen_index := DisplayServer.window_get_current_screen()
+	var screen_index := DisplayServer.SCREEN_OF_MAIN_WINDOW
 
 	var screen_size := DisplayServer.screen_get_size(
 		screen_index

@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://csaabvhfj7lxx" path="res://Player/ArmRig.glb" id="1_gp5af"]
 [ext_resource type="Script" uid="uid://cora23de6bfkg" path="res://Player/arm_rig.gd" id="2_kdnm7"]
-[ext_resource type="PackedScene" uid="uid://cg2rym2cikpl2" path="res://Rifle/Rifle.glb" id="2_wukb0"]
 [ext_resource type="PackedScene" uid="uid://bqw81t12rxm7d" path="res://Player/surge_particles.tscn" id="3_bgjat"]
+[ext_resource type="PackedScene" uid="uid://crxmddjtdpg2n" path="res://Rifle/rifle.tscn" id="3_pgnrq"]
 [ext_resource type="AudioStream" uid="uid://dcdl51qji32c" path="res://Audio/SoundEffects/surge_hit.mp3" id="5_pgnrq"]
 
 [node name="ArmRig" unique_id=1692403326 instance=ExtResource("1_gp5af")]
@@ -24,8 +24,8 @@ transform = Transform3D(7.5680236e-07, -0.5080553, -0.8613243, -0.99999964, 1.14
 bone_name = "hand.l"
 bone_idx = 3
 
-[node name="RifleFollow" parent="Armature/Skeleton3D/Hand_L_Attachment" index="0" unique_id=1035632750 instance=ExtResource("2_wukb0")]
-transform = Transform3D(7.859817e-07, -1.0000004, 5.9661056e-07, -0.5080557, 1.4161262e-07, 0.86132485, -0.86132437, -9.621807e-07, -0.5080556, 0.011141879, -0.298999, 0.26230082)
+[node name="RifleFollow" parent="Armature/Skeleton3D/Hand_L_Attachment" index="0" unique_id=1574360268 instance=ExtResource("3_pgnrq")]
+transform = Transform3D(7.859816e-07, -1.0000004, 5.966105e-07, -0.5080557, 1.416126e-07, 0.86132485, -0.86132437, -9.621807e-07, -0.5080556, 0.0111418795, -0.298999, 0.26230082)
 
 [node name="Hand_R_Attachment" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=531532759]
 transform = Transform3D(-2.3425746e-07, 0.9869456, 0.16105236, 0.9999997, 3.0361116e-07, -8.555005e-07, -9.903268e-07, 0.16105227, -0.9869456, -0.07406901, 0.011142208, 0.24087535)
