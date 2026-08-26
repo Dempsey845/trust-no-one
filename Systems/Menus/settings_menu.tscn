@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7ab33tamlmsv"]
 
 [ext_resource type="Script" uid="uid://dxstnp1l701qw" path="res://settings_menu.gd" id="1_xpyvb"]
+[ext_resource type="PackedScene" uid="uid://d0kn0dktb8kqg" path="res://Systems/Menus/button_click_player.tscn" id="2_rkbtc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_outer"]
 bg_color = Color(0.006, 0.016, 0.04, 0.98)
@@ -496,6 +497,8 @@ theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "RESTORE DEFAULTS"
 
+[node name="ButtonClickPlayer" parent="SettingsPanel/FooterButtons/DefaultsButton" unique_id=740273175 instance=ExtResource("2_rkbtc")]
+
 [node name="ApplyButton" type="Button" parent="SettingsPanel/FooterButtons" unique_id=540416742]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 44)
@@ -508,6 +511,8 @@ theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "APPLY"
 
+[node name="ButtonClickPlayer" parent="SettingsPanel/FooterButtons/ApplyButton" unique_id=2147011907 instance=ExtResource("2_rkbtc")]
+
 [node name="BackButton" type="Button" parent="SettingsPanel/FooterButtons" unique_id=398271648]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 44)
@@ -519,3 +524,5 @@ theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
 theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "BACK"
+
+[node name="ButtonClickPlayer" parent="SettingsPanel/FooterButtons/BackButton" unique_id=94185991 instance=ExtResource("2_rkbtc")]

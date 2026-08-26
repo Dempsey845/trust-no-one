@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbrw5cybilor1"]
 
 [ext_resource type="Script" uid="uid://dxe6poyx466ve" path="res://Systems/Menus/game_menu.gd" id="1_doxwd"]
+[ext_resource type="PackedScene" uid="uid://d0kn0dktb8kqg" path="res://Systems/Menus/button_click_player.tscn" id="2_784ve"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_menu_panel"]
 bg_color = Color(0.008, 0.018, 0.045, 0.98)
@@ -232,6 +233,8 @@ theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "RESUME OPERATION"
 
+[node name="ButtonClickPlayer" parent="MenuPanel/ButtonContainer/ResumeButton" unique_id=740273175 instance=ExtResource("2_784ve")]
+
 [node name="SettingsButton" type="Button" parent="MenuPanel/ButtonContainer" unique_id=1477544226]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 58)
@@ -246,6 +249,8 @@ theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "SETTINGS"
 
+[node name="ButtonClickPlayer" parent="MenuPanel/ButtonContainer/SettingsButton" unique_id=361435235 instance=ExtResource("2_784ve")]
+
 [node name="MainMenuButton" type="Button" parent="MenuPanel/ButtonContainer" unique_id=340481309]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(330, 58)
@@ -259,6 +264,8 @@ theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
 theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "RETURN TO MAIN MENU"
+
+[node name="ButtonClickPlayer" parent="MenuPanel/ButtonContainer/MainMenuButton" unique_id=2099642039 instance=ExtResource("2_784ve")]
 
 [node name="QuitButton" type="Button" parent="MenuPanel/ButtonContainer" unique_id=2124578340]
 unique_name_in_owner = true

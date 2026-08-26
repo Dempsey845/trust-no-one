@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b7ab33tamlmsv" path="res://Systems/Menus/settings_menu.tscn" id="2_fyaf0"]
 [ext_resource type="PackedScene" uid="uid://d17a0irsurqdp" path="res://Levels/arena.tscn" id="2_xvkc7"]
 [ext_resource type="PackedScene" uid="uid://ccdlhle0svfwr" path="res://Levels/tutorial.tscn" id="3_mrqp7"]
+[ext_resource type="PackedScene" uid="uid://d0kn0dktb8kqg" path="res://Systems/Menus/button_click_player.tscn" id="4_840d5"]
 
 [sub_resource type="Shader" id="Shader_background"]
 code = "shader_type canvas_item;
@@ -461,6 +462,8 @@ theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "PLAY"
 
+[node name="ButtonClickPlayer" parent="MenuPanel/NavigationPanel/Buttons/StartButton" unique_id=740273175 instance=ExtResource("4_840d5")]
+
 [node name="TutorialButton" type="Button" parent="MenuPanel/NavigationPanel/Buttons" unique_id=1782913890]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
@@ -475,6 +478,8 @@ theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "TUTORIAL"
 
+[node name="ButtonClickPlayer" parent="MenuPanel/NavigationPanel/Buttons/TutorialButton" unique_id=316481776 instance=ExtResource("4_840d5")]
+
 [node name="SettingsButton" type="Button" parent="MenuPanel/NavigationPanel/Buttons" unique_id=110534528]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
@@ -488,6 +493,8 @@ theme_override_styles/pressed = SubResource("StyleBox_button_pressed")
 theme_override_styles/hover = SubResource("StyleBox_button_hover")
 theme_override_styles/focus = SubResource("StyleBox_button_focus")
 text = "SETTINGS"
+
+[node name="ButtonClickPlayer" parent="MenuPanel/NavigationPanel/Buttons/SettingsButton" unique_id=1920827989 instance=ExtResource("4_840d5")]
 
 [node name="QuitButton" type="Button" parent="MenuPanel/NavigationPanel/Buttons" unique_id=547943602]
 unique_name_in_owner = true

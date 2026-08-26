@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d0kn0dktb8kqg"]
+
+[ext_resource type="AudioStream" uid="uid://bd0f1ru8skxk2" path="res://Audio/SoundEffects/ui_click.mp3" id="1_m4jhu"]
+[ext_resource type="Script" uid="uid://d28hkn26id3px" path="res://Systems/Menus/button_click_player.gd" id="2_jpqm8"]
+
+[node name="ButtonClickPlayer" type="AudioStreamPlayer" unique_id=740273175]
+stream = ExtResource("1_m4jhu")
+script = ExtResource("2_jpqm8")
