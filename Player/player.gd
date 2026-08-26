@@ -78,8 +78,8 @@ extends CharacterBody3D
 @onready var player_health: PlayerHealth = %PlayerHealth
 @onready var camera_animation_player: AnimationPlayer = $Head/Camera3D/CameraAnimationPlayer
 @onready var surge_ray_cast: RayCast3D = %SurgeRayCast
-@onready var surge_target_marker: MeshInstance3D = $SurgeTargetMarker
 @onready var surge_area: Area3D = $SurgeArea
+@onready var surge_icon: TextureRect = $CanvasLayer/SurgeIcon
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
@@ -173,8 +173,7 @@ func _get_overlapping_surge_targets():
 func _update_surge_attack():
 	var collider = surge_ray_cast.get_collider()
 	if collider is Robot and collider.allegiance == Robot.Allegiance.HOSTILE:
-		surge_target_marker.visible = true
-		surge_target_marker.global_position = surge_ray_cast.get_collision_point()
+		surge_icon.visible = true
 		surge_area.global_position = surge_ray_cast.get_collision_point()
 
 		if Input.is_action_just_pressed("surge"):
@@ -186,7 +185,7 @@ func _process(_delta: float) -> void:
 	if can_surge and surge_ray_cast.is_colliding():
 		_update_surge_attack()
 	else:
-		surge_target_marker.visible = false
+		surge_icon.visible = false
 
 
 
