@@ -160,6 +160,7 @@ projectile_scene = ExtResource("2_rex5l")
 target_search_range = 200.0
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1702662431]
+path_postprocessing = 1
 avoidance_enabled = true
 debug_enabled = true
 

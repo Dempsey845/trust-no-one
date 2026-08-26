@@ -9,7 +9,7 @@ signal upgrade_selected(upgrade: Dictionary)
 var selection_input_delay: float = 1.0
 
 @onready var popup_panel: Panel = %PopupPanel
-
+@onready var upgrade_player: AudioStreamPlayer = $UpgradePlayer
 @onready var option_buttons: Array[Button] = [
 	%UpgradeOption1,
 	%UpgradeOption2,
@@ -204,6 +204,8 @@ func _on_option_selected(index: int) -> void:
 
 	if index < 0 or index >= current_upgrades.size():
 		return
+
+	upgrade_player.play()
 
 	selection_locked = true
 

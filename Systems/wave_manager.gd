@@ -36,6 +36,8 @@ enum EnemyType {
 @export var max_attacks_per_second: float = 3.0
 @export var max_maximum_health: float = 150.0
 
+@onready var wave_complete_player: AudioStreamPlayer = $WaveCompletePlayer
+
 var enemy_scenes: Dictionary[EnemyType, PackedScene] = {
 	EnemyType.ROBOT: preload("uid://o1dedc0gr8j2")
 }
@@ -207,6 +209,7 @@ func _complete_current_wave() -> void:
 		return
 
 	wave_in_progress = false
+	wave_complete_player.play()
 	wave_completed.emit(current_wave)
 
 	if current_wave >= maximum_waves:

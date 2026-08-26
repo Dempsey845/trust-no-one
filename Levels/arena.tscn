@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cluk1amtkjf3e" path="res://Systems/wave_manager.gd" id="1_0l0dn"]
 [ext_resource type="Shader" uid="uid://dqcsm84740lyo" path="res://Levels/arena_sky.gdshader" id="1_3iomx"]
 [ext_resource type="PackedScene" uid="uid://cgkxtgf0ero5r" path="res://Player/player.tscn" id="1_avk14"]
+[ext_resource type="AudioStream" uid="uid://ctlc273i866fr" path="res://Audio/SoundEffects/wave_complete_sfx.mp3" id="2_8lih4"]
 [ext_resource type="Script" uid="uid://jvdndnrjwk5" path="res://Systems/Upgrade/upgrade_manager.gd" id="2_m4a28"]
 [ext_resource type="PackedScene" uid="uid://o1dedc0gr8j2" path="res://Robot/robot.tscn" id="2_mnyru"]
 [ext_resource type="Script" uid="uid://b1qdf7vqj785u" path="res://Systems/companion_manager.gd" id="3_l70dj"]
@@ -85,6 +86,11 @@ enemy_spawn_points = [NodePath("../SpawnPoints/RobotSpawnNorthWest"), NodePath("
 difficulty_curve = SubResource("Curve_0l0dn")
 maximum_waves = 50
 upgrade_manager = NodePath("../UpgradeManager")
+
+[node name="WaveCompletePlayer" type="AudioStreamPlayer" parent="WaveManager" unique_id=1932608182]
+process_mode = 3
+stream = ExtResource("2_8lih4")
+bus = &"SFX"
 
 [node name="UpgradeManager" type="Node" parent="." unique_id=334396319 node_paths=PackedStringArray("upgrade_selection", "player")]
 script = ExtResource("2_m4a28")

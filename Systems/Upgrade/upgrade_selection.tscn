@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hdj1vh4lu55c"]
 
 [ext_resource type="Script" uid="uid://cnrsticqnwusg" path="res://Systems/Upgrade/upgrade_selection.gd" id="1_r8r3w"]
+[ext_resource type="AudioStream" uid="uid://u5y2yfu5bqyh" path="res://Audio/SoundEffects/upgrade_sfx.mp3" id="2_2eedu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_popup"]
 bg_color = Color(0.008, 0.018, 0.045, 0.98)
@@ -492,3 +493,7 @@ theme_override_colors/font_color = Color(0.2, 0.5, 0.68, 1)
 theme_override_font_sizes/font_size = 12
 text = "SELECT WITH MOUSE OR CONTROLLER  •  CHOICE CANNOT BE UNDONE"
 horizontal_alignment = 1
+
+[node name="UpgradePlayer" type="AudioStreamPlayer" parent="." unique_id=597178344]
+stream = ExtResource("2_2eedu")
+bus = &"SFX"
