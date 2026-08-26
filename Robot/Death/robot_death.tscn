@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c3k2wf3q1n8uu" path="res://Robot/Death/smoke_particles.tscn" id="3_c1nva"]
 [ext_resource type="Texture2D" uid="uid://8uotxthq40n3" path="res://Robot/Robot_Robot_Atlas.png" id="3_drdyx"]
 [ext_resource type="Animation" uid="uid://c55ks3top1g3r" path="res://Robot/Death/death.anim" id="3_visc1"]
+[ext_resource type="AudioStream" uid="uid://ddcmnkljmx602" path="res://Audio/SoundEffects/kill_sfx.mp3" id="8_yvxrr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2jhk8"]
 render_priority = 0
@@ -221,3 +222,8 @@ libraries/ = SubResource("AnimationLibrary_htncl")
 autoplay = &"death"
 
 [node name="SmokeParticles" parent="." index="2" unique_id=1550504511 instance=ExtResource("3_c1nva")]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="3" unique_id=1747672509]
+stream = ExtResource("8_yvxrr")
+volume_db = 5.0
+autoplay = true

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dsfu1vlbk40cq" path="res://Player/player_health_ui.tscn" id="7_vtle1"]
 [ext_resource type="AudioStream" uid="uid://d317owjkkutrw" path="res://Audio/SoundEffects/energy_shoot_sfx.mp3" id="9_00tjw"]
 [ext_resource type="Texture2D" uid="uid://bac1280n5up2e" path="res://Player/SurgeIcon.png" id="10_x3vf3"]
+[ext_resource type="AudioStream" uid="uid://cr5va0cjyg7d1" path="res://Audio/SoundEffects/surge_sfx.mp3" id="11_apopc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -341,6 +342,11 @@ stretch_mode = 5
 stream = SubResource("AudioStreamRandomizer_xrivr")
 volume_db = -10.0
 max_polyphony = 10
+bus = &"SFX"
+
+[node name="SurgePlayer" type="AudioStreamPlayer" parent="SoundEffects" unique_id=561768139]
+stream = ExtResource("11_apopc")
+volume_db = -5.0
 bus = &"SFX"
 
 [node name="SurgeArea" type="Area3D" parent="." unique_id=1633355472]

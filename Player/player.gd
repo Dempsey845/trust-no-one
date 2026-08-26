@@ -80,6 +80,7 @@ extends CharacterBody3D
 @onready var surge_ray_cast: RayCast3D = %SurgeRayCast
 @onready var surge_area: Area3D = $SurgeArea
 @onready var surge_icon: TextureRect = $CanvasLayer/SurgeIcon
+@onready var surge_player: AudioStreamPlayer = $SoundEffects/SurgePlayer
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
@@ -129,15 +130,15 @@ func _ready() -> void:
 	)
 
 	arm_rig.surge_complete.connect(func():
-		can_surge = true
-
 		for surge_target: Robot in surge_targets:
 			if is_instance_valid(surge_target):
 				if is_instance_valid(surge_target.surge_particles):
 					surge_target.surge_particles.reparent(get_tree().current_scene)
 					surge_target.surge_particles.play(true)
 				surge_target.take_hit(surge_damage)
+				await get_tree().create_timer(0.1).timeout
 		
+		can_surge = true
 		surge_targets.clear()
 	)
 
@@ -182,6 +183,7 @@ func _update_surge_attack():
 			_get_overlapping_surge_targets()
 			arm_rig.play_surge()
 			can_surge = false
+			surge_player.play()
 
 func _process(_delta: float) -> void:
 	if unlocked_surge_attack and can_surge and surge_ray_cast.is_colliding():
