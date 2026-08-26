@@ -337,9 +337,8 @@ font_size = 48
 outline_size = 10
 
 [node name="ExitPrompt" type="Label3D" parent="TutorialPrompts" unique_id=1526596341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -59.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -58.100002)
 pixel_size = 0.012
-billboard = 1
 modulate = Color(0.45, 1, 0.82, 1)
 outline_modulate = Color(0, 0.08, 0.08, 1)
 text = "TRAINING COMPLETE"
@@ -352,7 +351,8 @@ outline_size = 10
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 7)
 
-[node name="Player" parent="SpawnPoints/PlayerSpawn" unique_id=145469176 instance=ExtResource("2_lalqu")]
+[node name="Player" parent="SpawnPoints/PlayerSpawn" unique_id=145469176 node_paths=PackedStringArray("death_label") instance=ExtResource("2_lalqu")]
+death_label = NodePath("../../../CanvasLayer/RetryLabel")
 
 [node name="CompanionIntroductionSpawn" type="Marker3D" parent="SpawnPoints" unique_id=1556400048]
 unique_name_in_owner = true
@@ -413,3 +413,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -58)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExitArea" unique_id=852056067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_xrivr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=888540337]
+
+[node name="RetryLabel" type="Label" parent="CanvasLayer" unique_id=446350408]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = -48.0
+offset_right = 67.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.12156863, 0.72156864, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "PRESS R|▲|Y TO RETRY"

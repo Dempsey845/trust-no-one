@@ -4,7 +4,8 @@ extends Control
 
 signal upgrade_selected(upgrade: Dictionary)
 
-@export_category("Input")
+@export var player: Player
+
 var selection_input_delay: float = 1.0
 
 @onready var popup_panel: Panel = %PopupPanel
@@ -31,6 +32,9 @@ func _ready() -> void:
 
 func show_upgrades(upgrades: Array) -> void:
 	if upgrades.is_empty():
+		return
+
+	if player.player_health.is_dead:
 		return
 
 	current_upgrades.clear()

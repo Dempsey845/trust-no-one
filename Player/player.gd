@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
+@export_category("Death")
+@export var death_label: Label
 
 @export_category("Movement")
 @export var move_speed: float = 7.0
@@ -71,6 +73,7 @@ extends CharacterBody3D
 @onready var rifle_muzzle: Marker3D = %RifleMuzzle
 @onready var ads_animation_player: AnimationPlayer = $Head/Camera3D/ADS/ADS_AnimationPlayer
 @onready var player_health: PlayerHealth = %PlayerHealth
+@onready var camera_animation_player: AnimationPlayer = $Head/Camera3D/CameraAnimationPlayer
 
 var camera_pitch: float = 0.0
 var shot_cooldown: float = 0.0
@@ -108,27 +111,40 @@ func _ready() -> void:
 
 	camera.fov = normal_fov
 
+	player_health.death.connect(func():
+		velocity.z = 0.0
+		velocity.x = 0.0
+		camera_animation_player.play("death")
+		death_label.visible = true
+	)
+
 
 func _unhandled_input(event: InputEvent) -> void:
-	_handle_ads_input(event)
+	if !player_health.is_dead:
+		_handle_ads_input(event)
 
-	if event is InputEventMouseMotion:
-		_rotate_camera(
-			event.relative.x * mouse_sensitivity,
-			event.relative.y * mouse_sensitivity
-		)
+		if event is InputEventMouseMotion:
+			_rotate_camera(
+				event.relative.x * mouse_sensitivity,
+				event.relative.y * mouse_sensitivity
+			)
+	else:
+		if event.is_action_pressed("retry"):
+			get_tree().reload_current_scene()
 
 	if event.is_action_pressed("pause"):
 		_toggle_mouse_capture()
 
 
 func _physics_process(delta: float) -> void:
-	_update_arm_sway(delta)
-	_apply_controller_look(delta)
 	_apply_gravity(delta)
-	_handle_jump()
-	_handle_movement(delta)
-	_handle_shooting(delta)
+
+	if !player_health.is_dead:
+		_update_arm_sway(delta)
+		_apply_controller_look(delta)
+		_handle_jump()
+		_handle_movement(delta)
+		_handle_shooting(delta)
 
 	move_and_slide()
 

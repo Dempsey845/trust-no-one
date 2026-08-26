@@ -59,6 +59,9 @@ func start_next_wave() -> void:
 	if wave_in_progress or waves_finished:
 		return
 
+	if player.player_health.is_dead:
+		return
+
 	if current_wave >= maximum_waves:
 		_finish_all_waves()
 		return
