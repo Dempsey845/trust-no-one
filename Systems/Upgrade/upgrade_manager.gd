@@ -219,6 +219,9 @@ func _apply_upgrade(upgrade: Dictionary) -> void:
 			if is_instance_valid(player_health):
 				player_health.invulnerability_duration += 0.05
 
+		"surge_attack":
+			player.unlocked_surge_attack = true
+
 
 func _create_upgrade_pool() -> void:
 	upgrade_pool = [
@@ -292,5 +295,15 @@ func _create_upgrade_pool() -> void:
 				"Immediately restore 35 health."
 			),
 			"max_level": 999
+		},
+		{
+			"id": "surge_attack",
+			"icon": "Ω",
+			"type": "ABILITY",
+			"title": "SURGE ATTACK",
+			"description": (
+				"Pressing F/■/X on a target causes a surge!"
+			),
+			"max_level": 1
 		}
 	]

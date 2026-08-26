@@ -107,6 +107,7 @@ var active_recoil_position: float = 0.0
 var fov_tween: Tween
 
 var can_surge: bool = true
+var unlocked_surge_attack: bool = false
 var surge_targets: Array[Robot]
 
 func _ready() -> void:
@@ -132,8 +133,9 @@ func _ready() -> void:
 
 		for surge_target: Robot in surge_targets:
 			if is_instance_valid(surge_target):
-				surge_target.surge_particles.reparent(get_tree().current_scene)
-				surge_target.surge_particles.play(true)
+				if is_instance_valid(surge_target.surge_particles):
+					surge_target.surge_particles.reparent(get_tree().current_scene)
+					surge_target.surge_particles.play(true)
 				surge_target.take_hit(surge_damage)
 		
 		surge_targets.clear()
@@ -182,7 +184,7 @@ func _update_surge_attack():
 			can_surge = false
 
 func _process(_delta: float) -> void:
-	if can_surge and surge_ray_cast.is_colliding():
+	if unlocked_surge_attack and can_surge and surge_ray_cast.is_colliding():
 		_update_surge_attack()
 	else:
 		surge_icon.visible = false
